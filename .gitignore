@@ -1,0 +1,6 @@
+.DS_Store
+.venv/
+__pycache__/
+_previous/
+_generated/
+_to_delete/
