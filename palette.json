@@ -2,13 +2,14 @@
   "_about": "Tropic Isle silkscreen palette. Every stencil layer is named after one of these colours; run game_scripts/apply_palette.py after changing a hex value to update all stencils. 'hex' is the colour drawn in the SVGs, 'sampled' is what the photos show (faded/aged, for reference), 'paint' is for the paint you match it to.",
   "base": "wood",
   "colors": {
-    "red":    {"hex": "#b8281e", "sampled": "#a12a1f", "paint": ""},
+    "red": {"hex": "#b8281e", "sampled": "#a12a1f", "paint": ""},
     "yellow": {"hex": "#e2ac2c", "sampled": "#cf9f35", "paint": ""},
-    "black":  {"hex": "#1a1714", "sampled": "#2f1d12", "paint": ""},
-    "cream":  {"hex": "#f0c98b", "sampled": "#f0c98b", "paint": ""},
-    "white":  {"hex": "#f2ebe0", "sampled": "#f0e6da", "paint": ""},
-    "brown":  {"hex": "#6b4124", "sampled": "#684024", "paint": ""},
-    "blue":   {"hex": "#2f8299", "sampled": "#3a7c8f", "paint": ""},
-    "green":  {"hex": "#1f6b4a", "sampled": "#22674a", "paint": ""}
+    "black": {"hex": "#1a1714", "sampled": "#2f1d12", "paint": ""},
+    "cream": {"hex": "#f0c98b", "sampled": "#f0c98b", "paint": ""},
+    "white": {"hex": "#f2ebe0", "sampled": "#f0e6da", "paint": ""},
+    "brown": {"hex": "#6b4124", "sampled": "#684024", "paint": ""},
+    "blue": {"hex": "#2f8299", "sampled": "#3a7c8f", "paint": ""},
+    "green": {"hex": "#1f6b4a", "sampled": "#22674a", "paint": ""},
+    "skin": {"hex": "#e3b47e", "sampled": "#dcae73", "paint": ""}
   }
 }
