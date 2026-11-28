@@ -16,3 +16,17 @@
 - Layers: red (runs 0.013in under black), black (fan keyline 0.045in, slot rings 0.08in, lamp rings 0.045in, outlines on numbers 0.043in / arrows and "10" 0.036in), holes (registration: lamp 1-5, slot 1-5 = through-slots, post 1-8 = the two post screw holes in each yellow strip between lanes, numbered left to right, top then bottom; 11/32in outline + 0.070in screw circle centred on the screw hole, dowel repairs ignored).
 - Inside the slot rings is bare wood; cream lettering and "POINTS" are the base colour (cut out of red).
 - Numbers, arrows, "10" and "POINTS" are hand lettering, traced from the photo and smoothed (worn spots filled).
+
+### UL A / UR B 10 points (`stencils/UL A 10 points.svg`, `stencils/UR B 10 points.svg`)
+- The cream panel beside each kickout saucer. The two are mirror images: panel keyline, saucer, post positions are the same geometry mirrored; only the lettering differs (traced separately from each photo, never mirrored).
+- Reference photos at 300 dpi, same origin as the SVGs: `images/UL A 10 points rectified.jpg`, `images/UR B 10 points rectified.jpg` (import at 0,0 to check). The B photo was registered to the mirrored A photo on the posts and holes (its own fit to the whole-board photo was distorted near the top post).
+- True scale, 300 units = 1 in. Size 4.333 x 5.400 in each. Frame origin (from the board's left/top edges, per `playfield-rectified.png`): A about x 0.73in, y 7.40in; B about x 13.11in, y 7.39in (art mirror axis measured ~9.06-9.12in, not the board centre). Check against the wood before cutting.
+- Panel keyline 0.030in, rebuilt from lines and arcs: straight left/right edge and diagonal, one fillet round each corner post (r ~0.36in top, ~0.41in bottom), cloud = big bottom arc + tangent outer lobe, small lobe + tangent arc over the letter, arc round the middle post; sharp cusps between lobes and at the notch.
+- Saucer: rounded triangle (3 lines + 3 fillets, r 0.64/0.40/0.38in at the black edge). Black ring 0.040in; brown band 0.113in inside it (runs 0.013in under the black); "saucer (through-hole)" registration 0.153in in from the black edge. The band colour matches palette brown - if it turns out to be bare wood, hide the brown layer.
+- Layers: brown, red (letter, small arrow), green ("10", big arrow), black (keyline, saucer ring, outlines, POINTS), holes (registration: saucer, post 1 top, post 2 by the cloud, post 3 bottom; 11/32in outline + 0.070in screw circle).
+- Lettering is hand lettering traced and refitted (worn spots/glare filled). Outlines are the traced outer black shape; red/green run 0.013in under them. B's "0" counter was refitted as an ellipse (glare in the photo).
+
+## Rectified reference photo (`playfield-rectified.png`)
+- `playfield-whole.png` straightened to a true 20-3/16 x 42 in rectangle, 100 dpi (2019 x 4200 px), so 1 px = 0.01 in measured from the top-left corner of the full board. About the photo's native resolution; scale it up in Inkscape, don't expect more detail.
+- Fit from the left, right and top board edges plus the two bottom holes (3/8 in above the bottom edge). The bottom corners are extrapolated (cut-off area shows background).
+- Checks: bottom-right hole lands ~1.2 in from the right cut edge (measured 1-9/32), bottom-left ~0.65 in from the left cut edge (measured 3/4). The top-right hole lands 0.96 in from the right edge (measured 11/16); the top-left hole doesn't show in the photo.
