@@ -15,7 +15,7 @@ I={n:i for i,n in enumerate(names)}
 def disk(r): return cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
 # head zone
 Z=np.zeros((h,w),np.uint8)
-cv2.fillPoly(Z,[np.int32([(380,60),(1050,60),(1050,465),(560,465),(560,620),(380,620)])],1)
+cv2.fillPoly(Z,[np.int32([(150,60),(1050,60),(1050,465),(560,465),(560,620),(150,620)])],1)
 cv2.rectangle(Z,(400,420),(515,640),0,-1)
 E=np.zeros((h,w),np.uint8)
 cv2.circle(E,(1869,123),978,1,-1)
