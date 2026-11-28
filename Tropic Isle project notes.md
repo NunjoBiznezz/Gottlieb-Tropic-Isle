@@ -26,6 +26,14 @@
 - Layers: brown, red (letter, small arrow), green ("10", big arrow), black (keyline, saucer ring, outlines, POINTS), holes (registration: saucer, post 1 top, post 2 by the cloud, post 3 bottom; 11/32in outline + 0.070in screw circle).
 - Lettering is hand lettering traced and refitted (worn spots/glare filled). Outlines are the traced outer black shape; red/green run 0.013in under them. B's "0" counter was refitted as an ellipse (glare in the photo).
 
+### Pop bumpers (`stencils/pop bumper.svg`)
+- One stencil for all four pops (2 white, 2 yellow, same size). Built from `images/UL white pop.jpg` (the only undamaged one) with the size measured on the pops in `playfield-rectified.png` (they agree within ~0.01in).
+- True scale, 300 units = 1 in, 2.80in square, pop centre at the page centre. Plain concentric rings, all 4-node circles.
+- Black keylines: outer centreline dia 2.736in, 0.042in wide; inner centreline dia 1.233in, 0.038in wide. Band layer runs 0.013in under both. Inside the inner ring is bare wood.
+- The band layer is labelled `white`; use the same cut for the yellow pops.
+- Registration: hole 1/2 = the two mounting holes, 0.224in, 1.375in apart on the horizontal line through the centre (they cut through the inner keyline). hole 3/4 (screw) = the two base screw holes inside the centre, 0.080in, at (+0.325, -0.335)in and (-0.278, +0.290)in from the pop centre (x right, y down; upper-right one sits a bit farther out, same on all four pops). `centre` = cross on the pop centre, since the big centre hole is too damaged to measure. Check against the wood before cutting.
+- The brown disc around each pop isn't in this stencil (it merges between the pops).
+
 ## Rectified reference photo (`playfield-rectified.png`)
 - `playfield-whole.png` straightened to a true 20-3/16 x 42 in rectangle, 100 dpi (2019 x 4200 px), so 1 px = 0.01 in measured from the top-left corner of the full board. About the photo's native resolution; scale it up in Inkscape, don't expect more detail.
 - Fit from the left, right and top board edges plus the two bottom holes (3/8 in above the bottom edge). The bottom corners are extrapolated (cut-off area shows background).
