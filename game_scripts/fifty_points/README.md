@@ -21,6 +21,7 @@ reg.py, masks.py, build.py (WIN), build2.py (WIN) and regmarks.py.
 Yellow band (added after): run from the same scratch folder after the steps above
 
     python3 band.py <repo>          # straight edges of the yellow (water edge, bottom edge, brown edge, LR outer edge) fitted on playfield-rectified.png
+    python3 brownedge.py <repo>     # LL brown edge from the brown itself: straight + one curve into the post (offset 0.02in under the brown)
     python3 band2.py LL             # band outline: those lines + the sling's own centre line (from LL/LR sling.svg) -> LL_band.json
     python3 write2.py LL            # writes "LL 50 points.svg" (yellow + red + black + holes; page sized to fit)
     python3 check2.py LL <repo>     # overlay on the board photo

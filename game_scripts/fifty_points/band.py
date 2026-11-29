@@ -38,6 +38,17 @@ BOX={
  'LR':{'water':(1660,3080,1800,3190,'down'),'bottom':(1110,3250,1800,3700,'up'),'brown':(1090,3330,1250,3640,'right'),'side':(1760,3120,1850,3270,'left')},
 }
 out={}
+# LL brown edge: fitted to the brown itself (the yellow beside it is worn white near the tip)
+brn=(h<=14)&(v<165)
+P=[]
+for y in range(3440,3616):
+  row=brn[y,560:700]
+  for x in range(len(row)-5):
+    if row[x:x+5].all(): P.append((560+x,y+0.5)); break
+P=np.array(P,float)
+_c,_d,_k,_n,_r=ransac_line(P,tol=1.5)
+print('LL brown (from brown) inliers %d/%d rms %.2fpx angle %.2f'%(_k,_n,_r,np.degrees(np.arctan2(_d[1],_d[0]))))
+BROWN_LL=[(_c/100).tolist(),_d.tolist()]
 for side,bx in BOX.items():
   out[side]={}
   for nm,(x0,y0,x1,y1,dr) in bx.items():
@@ -45,4 +56,6 @@ for side,bx in BOX.items():
     c,d,k,n,rms=ransac_line(P,tol=2.0)
     print(side,nm,'inliers %d/%d rms %.2fpx'%(k,n,rms),'angle %.2f'%np.degrees(np.arctan2(d[1],d[0])))
     out[side][nm]=[(c/100).tolist(),d.tolist()]   # point in board inches, direction
+out['LL']['brown_true']=BROWN_LL
+out['LL']['tip_x']=6.485   # short vertical edge at the bottom-right tip (dark line centre, measured on the board photo)
 json.dump(out,open('band_lines.json','w'),indent=1)

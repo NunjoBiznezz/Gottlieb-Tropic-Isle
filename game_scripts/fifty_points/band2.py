@@ -25,7 +25,10 @@ cen=np.array([sling.point(t) for t in np.linspace(0,1,400)]); cen=np.c_[cen.real
 water=line('water',OVER,away=cen*0+np.array([cen[0],cen[1]-3000]))        # shifted up into the blue
 brown_raw=line('brown')
 # brown: shift away from the yellow, i.e. towards the board centre (x ~ 10.1in)
-brown=line('brown',OVER,away=np.array([10.1*300,brown_raw[0][1]]))
+if side=='LL':   # fitted on the brown itself, so the yellow runs 0.02in under it
+  L['brown']=L['brown_true']; brown_raw=line('brown')
+  brown=line('brown',0.02*300,away=np.array([10.1*300,brown_raw[0][1]]))
+else: brown=line('brown',OVER,away=np.array([10.1*300,brown_raw[0][1]]))
 bottom=line('bottom')
 if side=='LL': outer=(np.array([0.0,0.0]),np.array([0.0,1.0]))      # board's left edge
 else: outer=line('side',0.0)
@@ -38,16 +41,42 @@ Dcut=bc+bd*np.dot(Pc-bc,bd)
 # water line meets the sling's outer side
 Wh=hit(sling,water,lambda hs:min(hs,key=lambda h:abs(h[0].real-(A[0])) ) )
 Tw=Wh[1]; W=np.array([Wh[0].real,Wh[0].imag])
-T0,T1=min(Tw,Tpc),max(Tw,Tpc)
-arc=sling.cropped(T0,T1)
-if Tw<Tpc: arc=arc.reversed()        # run from Pc back to W
-# (Dcut ~ Pc: the sling corner touches the brown edge, so that edge has ~zero length)
 f=lambda p:'%.2f %.2f'%(p[0],p[1])
 if side=='LR':   # the tip runs into the board cutout under the apron: stop it at the cutout's edge (x 10.40in)
   vx=(np.array([10.40*300,0.0]),np.array([0.0,1.0]))
   s='M '+f(A)+' L '+f(B)+' L '+f(X(bottom,vx))+' L '+f(X(brown,vx))+(' L '+f(Dcut) if np.linalg.norm(Pc-Dcut)>3 else '')+' L '+f(Pc); nseg=5
-else:
-  s='M '+f(A)+' L '+f(B)+' L '+f(C)+(' L '+f(Dcut) if np.linalg.norm(Pc-Dcut)>3 else '')+' L '+f(Pc); nseg=4
+  T0,T1=min(Tw,Tpc),max(Tw,Tpc); arc=sling.cropped(T0,T1)
+  if Tw<Tpc: arc=arc.reversed()
+else:            # LL: brown edge from brown_edge.json (straight + rounded top into the post); tip ends in a short vertical edge
+  from svgpathtools import CubicBezier
+  BE=json.load(open('brown_edge.json'))['LL']
+  segs=[]
+  for k,p in BE['segs']:
+    p=[complex(*q) for q in p]
+    segs.append(Line(*p) if k=='L' else CubicBezier(*p))
+  edge=Path(*segs)                                   # top -> down
+  lc,ld=np.array(BE['line'][0]),np.array(BE['line'][1])
+  vx=(np.array([L['tip_x']*300,0.0]),np.array([0.0,1.0]))
+  low=X((lc,ld),vx)
+  # extend the straight part down to the tip's vertical edge
+  last=edge[-1]; edge=Path(*list(edge[:-1]),Line(last.start,complex(*low)))
+  hits=edge.intersect(sling)
+  (Te,_,_),(Ts,_,_)=min(hits,key=lambda hh:hh[0][0])   # first crossing from the top
+  edge_part=edge.cropped(Te,1).reversed()                 # tip -> up to the sling
+  s='M '+f(A)+' L '+f(B)+' L '+f(X(bottom,vx))+' L '+f(low)
+  nseg=3
+  merged=[]
+  for sg in edge_part:      # merge consecutive collinear lines
+    if merged and isinstance(sg,Line) and isinstance(merged[-1],Line):
+      u=merged[-1].end-merged[-1].start; w=sg.end-sg.start
+      if abs((u.conjugate()*w).imag)/(abs(u)*abs(w)+1e-9)<0.02: merged[-1]=Line(merged[-1].start,sg.end); continue
+    merged.append(sg)
+  for sg in merged:
+    if isinstance(sg,Line): s+=' L '+f((sg.end.real,sg.end.imag))
+    else: s+=' C '+' '.join(f((q.real,q.imag)) for q in (sg.control1,sg.control2,sg.end))
+    nseg+=1
+  T0,T1=min(Tw,Ts),max(Tw,Ts); arc=sling.cropped(T0,T1)
+  if Tw<Ts: arc=arc.reversed()
 for sg in arc:
   if isinstance(sg,Line): s+=' L '+f((sg.end.real,sg.end.imag))
   else: s+=' C '+' '.join(f((q.real,q.imag)) for q in (sg.control1,sg.control2,sg.end))
