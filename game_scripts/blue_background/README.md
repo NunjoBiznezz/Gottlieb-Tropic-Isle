@@ -16,3 +16,5 @@ Then (needs opencv, scipy, svgpathtools; `fit.py` from ../trace_figure/smooth):
 7. `lines.py` - green removed, left edge, holes filled -> Ffinal.png (left edge then squared to x 0.06in by hand-run snippet, see notes)
 8. `lines4.py` - cream lines from votes.npy -> cream4.png; `horizon.py` - straight horizon edges
 9. `holes2.py` - the 6 registration holes; `build.py` - layer masks; `make_svg.py` - SVGs (uses vec.py)
+
+The IMG_xxxx photos were removed from images/ after this was built. To rerun steps 1-3, restore them from git first, e.g. `git checkout 68afb98 -- images/IMG_5785.png ...`.

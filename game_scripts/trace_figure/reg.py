@@ -1,5 +1,4 @@
 import cv2, numpy as np, json, sys
-P="/Users/x"
 root=sys.argv[1]
 board=cv2.imread(root+'/playfield-rectified.png')  # 100 dpi
 X0,Y0,X1,Y1=2.9,17.9,9.6,23.9   # inches on board

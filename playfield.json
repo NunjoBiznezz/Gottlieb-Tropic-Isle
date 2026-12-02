@@ -3,5 +3,17 @@
   "board_w_in": 20.25,
   "board_h_in": 42.0,
   "not_sources": {},
-  "game_steps": []
+  "game_steps": [],
+  "colour_order": [
+    "white",
+    "cream",
+    "skin",
+    "yellow",
+    "brown",
+    "red",
+    "blue",
+    "green",
+    "black"
+  ],
+  "underlay": "playfield-rectified.png"
 }

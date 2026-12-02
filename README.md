@@ -20,6 +20,7 @@ the wood.
 | `Playfield Tropic Isle.jpg` | An internet rendition of the playfield, used as a reference where the original art is worn away. |
 | `palette.json` | **The one palette for every stencil** - see "Colours" below. |
 | `Tropic Isle.gpl` | The same palette as an Inkscape / GIMP swatch file. |
+| `Tropic Isle playfield.svg` | The whole playfield, assembled by `scripts/build_playfield.py` from `playfield placements.csv`: one layer per paint colour, backgrounds underneath. For checking, not cutting. |
 | `playfield placements.csv` | Where each piece sits on the board (position and rotation). |
 | `playfield controls.csv` | Tape-measured control points used to line everything up. |
 | `playfield.json` | Game settings read by the scripts (board size, special cases). |
@@ -98,6 +99,8 @@ NunjoBiznezz/
   Gottlieb-Tropic-Isle/     this repository
   Williams-Lady-Luck/       the other playfield
 ```
+
+The drawing rules Claude follows for every game are in `playfield-tools/skills/playfield-stencil-svg/SKILL.md`.
 
 See the playfield-tools README for setup and for what each script does. Scripts that
 only make sense for this game are in `game_scripts/`.
