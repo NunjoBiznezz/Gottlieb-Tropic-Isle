@@ -26,9 +26,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="in"
-     inkscape:zoom="1.1390815"
-     inkscape:cx="250.20158"
-     inkscape:cy="84.717378"
+     inkscape:zoom="4.5563261"
+     inkscape:cx="506.10952"
+     inkscape:cy="39.61525"
      inkscape:window-width="1649"
      inkscape:window-height="898"
      inkscape:window-x="0"
@@ -46,17 +46,19 @@
        fill-rule="evenodd"
        d="M 481.34 294.96 L 1538.34 103.44 L 1528.17 363.44 L 467.77 549.49 L 481.34 294.96" />
     <path
-       id="yellow-fold"
-       inkscape:label="fold - yellow"
+       id="white-lower-fold"
+       inkscape:label="lower-fold - white"
        fill="#e2ac2c"
        fill-rule="evenodd"
-       d="M 469.25 549.23 L 584.31 620.90 L 590.01 546.97 L 469.25 549.23" />
+       d="M 469.25 549.23 L 584.31 620.90 L 590.01 546.97 L 469.25 549.23"
+       style="fill:#f2ebe0;fill-opacity:1" />
     <path
-       id="white-tab"
-       inkscape:label="tab - white"
+       id="white-upper-fold"
+       inkscape:label="upper-fold - white"
        fill="#e2ac2c"
        fill-rule="evenodd"
-       d="M 1426.25 39.83 L 1536.75 103.70 L 1422.01 105.99 L 1426.25 39.83" />
+       d="M 1426.25 39.83 L 1536.75 103.70 L 1422.01 105.99 L 1426.25 39.83"
+       style="fill:#f2ebe0;fill-opacity:1" />
   </g>
   <g
      inkscape:groupmode="layer"
