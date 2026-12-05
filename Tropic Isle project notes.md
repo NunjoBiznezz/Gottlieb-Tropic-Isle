@@ -233,3 +233,9 @@ General SVG/stencil rules (node counts, circles, corners, posts, masks, stencil 
 - The wood discs round the pops have a thin black keyline on the board - not drawn yet.
 - Now that the dome is wood: the LC 10 points when lit yellow fields run 0.03in, and the LL/LR 50 points yellow 0.02-0.10in, past the dome edge (they were meant to go under the brown). Trim them back to the dome edge if the overlap shows.
 - Not drawn: cream ripples in the lagoon and on the sand; a stray small cream "c" mark in CL blue background near x 0.45, y 12.6in.
+
+### Rollover inserts, purple / green (`inserts/`, `game_scripts/rollover_inserts/`)
+- 3D-printed replacements for the rollover button inserts in the ON PURPLE / ON GREEN panels (Gottlieb insert for the 16509 5/8in beveled button). Same shape for both; the colour is the filament.
+- Parametric: `python3 game_scripts/rollover_inserts/build.py` (needs trimesh, manifold3d - 3D print only, not part of the stencil environment) writes the two STLs in mm.
+- Copied from an unbroken original Doug measured (2026-12-04): a standard 1-3/16in (30 mm) round insert (cup open underneath, 23/64in / 9 mm tall, 3/64in face, 1/16in skirt wall). Face hole leaves a 7/32in lip (~0.744in hole); a 3/64in disc is glued centred under the face, overlapping the face hole 1/16in all round (~0.869in), its hole 11/32in in from the outside edge (~0.494in). Prints face down in one piece; `--parts` writes cup and disc separately.
+- Test-print and try it in the hole and with the button before the final pair. Check against the wood before gluing.
