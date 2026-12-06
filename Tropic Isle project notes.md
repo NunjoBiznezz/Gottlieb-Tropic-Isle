@@ -8,6 +8,13 @@ General SVG/stencil rules (node counts, circles, corners, posts, masks, stencil 
 - `hex` = colour drawn in the files, `sampled` = what the photos show (aged), `paint` = the paint chosen to match (fill in).
 - `Tropic Isle.gpl` is the same palette for Inkscape's swatches (copy into Inkscape's palettes folder).
 
+## Lines drawn as strokes (2026-12-05)
+- Lines of one width are now strokes on their centre line (stroke-width = line width), not filled bands - edit them by moving one line in Inkscape. Label `keyline ...` = border round an area (area/border stencils); any other label = plain line in its colour's stencil. Details: `../playfield-tools/scripts/README-stencils.md` ("Lines drawn as strokes").
+- Converted: UL A / UR B panel outline (0.030in) and saucer ring (0.040in); pop bumper rings (0.042 / 0.038in); UC outlanes fan outline (0.045in, open line ending in the red's point between the bumpers), slot rings (0.080in), lamp rings (0.030in); UC yellow arch borders (0.045in, open); CC 50 points rings (0.050in); LC Gottlieb logo keylines (frame, fold, tab 0.030in, dividers 0.020in - its centerline layer now holds only `noborder-g-tail`). Already strokes: C/D, ON PURPLE, slings.
+- Cut files checked against the old ones: identical or within 0.0025in. Colours still run 0.013in under the black as drawn.
+- Left filled: lettering outlines, figures, the special-when-lit and 50-points outlines (traced, merged with lettering), CC diamonds, CR ON GREEN.
+- The logo's black decal now prints the dividers, fold and tab exactly as the border stencil cuts them (flat ends on the centre lines). The old drawn banner differed from the stencil by up to 0.02in where those lines meet the frame.
+
 ## Stencils
 ### UC outlanes (`stencils/UC outlanes.svg`)
 - Built from two close-ups of the top and bottom (removed from `images/`; in git history), merged and rectified to true scale using `playfield-whole.png` (board 20.25in wide). Reference photo at the same scale: `images/UC outlanes merged.jpg` (300 dpi, same origin as the SVG, so it lines up when imported at 0,0).

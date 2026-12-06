@@ -92,11 +92,54 @@
      id="black"
      inkscape:label="black">
     <path
-       id="black-banner"
-       inkscape:label="banner outline - black"
-       fill="#1a1714"
-       fill-rule="evenodd"
-       d="M 485.51 120.78 L 462.58 551.08 L 588.74 629.67 L 594.84 550.78 L 1526.62 533.35 L 1543.51 101.72 L 1421.68 31.30 L 1417.14 102.18 L 485.51 120.78 M 1429.74 46.35 L 1522.69 100.08 L 1426.17 102.00 L 1429.74 46.35 M 494.05 129.61 L 1492.09 109.69 L 485.40 292.09 L 494.05 129.61 M 485.07 298.25 L 1534.26 108.15 L 1524.39 360.14 L 786.14 489.67 L 782.23 496.45 L 1524.15 366.27 L 1517.96 524.51 L 515.36 543.27 L 746.15 502.78 C 744.50 501.06 743.86 499.48 743.64 497.12 L 471.93 544.80 L 485.07 298.25 M 580.91 614.19 L 482.49 552.88 L 585.80 550.95 L 580.91 614.19" />
+       id="keyline-frame"
+       inkscape:label="keyline frame (0.030in)"
+       fill="none"
+       stroke="#1a1714"
+       stroke-width="9"
+       stroke-linejoin="miter"
+       stroke-miterlimit="10"
+       d="M 489.78 125.19 L 1538.91 104.25 L 1522.29 528.93 L 467.22 548.67 Z" />
+
+<path
+       id="keyline-upper-divider"
+       inkscape:label="keyline upper divider (0.020in)"
+       fill="none"
+       stroke="#1a1714"
+       stroke-width="6"
+       stroke-linejoin="miter"
+       stroke-miterlimit="10"
+       d="M 480.68 296.00 L 1538.91 104.25" />
+
+<path
+       id="keyline-lower-divider"
+       inkscape:label="keyline lower divider (0.020in)"
+       fill="none"
+       stroke="#1a1714"
+       stroke-width="6"
+       stroke-linejoin="miter"
+       stroke-miterlimit="10"
+       d="M 467.22 548.67 L 1528.81 362.41" />
+
+<path
+       id="keyline-fold"
+       inkscape:label="keyline fold (0.030in)"
+       fill="none"
+       stroke="#1a1714"
+       stroke-width="9"
+       stroke-linejoin="miter"
+       stroke-miterlimit="10"
+       d="M 467.22 548.67 L 584.83 621.93 L 590.66 546.36" />
+
+<path
+       id="keyline-tab"
+       inkscape:label="keyline tab (0.030in)"
+       fill="none"
+       stroke="#1a1714"
+       stroke-width="9"
+       stroke-linejoin="miter"
+       stroke-miterlimit="10"
+       d="M 1538.91 104.25 L 1425.71 38.83 L 1421.37 106.60" />
     <path
        id="black-lettering"
        inkscape:label="D. Gottlieb &amp; Co. - black"
@@ -134,46 +177,6 @@
      inkscape:label="centerline"
      data-width="0.030in"
      style="display:none">
-    <path
-       id="centerline-frame"
-       inkscape:label="frame centre line (0.030in)"
-       data-width="0.030in"
-       fill="none"
-       stroke="#ff00ff"
-       stroke-width="1"
-       d="M 489.78 125.19 L 1538.91 104.25 L 1522.29 528.93 L 467.22 548.67 Z" />
-    <path
-       id="centerline-upper-divider"
-       inkscape:label="upper divider centre line (0.020in)"
-       data-width="0.020in"
-       fill="none"
-       stroke="#ff00ff"
-       stroke-width="1"
-       d="M 480.68 296.00 L 1538.91 104.25" />
-    <path
-       id="centerline-lower-divider"
-       inkscape:label="lower divider centre line (0.020in)"
-       data-width="0.020in"
-       fill="none"
-       stroke="#ff00ff"
-       stroke-width="1"
-       d="M 467.22 548.67 L 1528.81 362.41" />
-    <path
-       id="centerline-fold"
-       inkscape:label="fold centre line (0.030in)"
-       data-width="0.030in"
-       fill="none"
-       stroke="#ff00ff"
-       stroke-width="1"
-       d="M 467.22 548.67 L 584.83 621.93 L 590.66 546.36" />
-    <path
-       id="centerline-tab"
-       inkscape:label="tab centre line (0.030in)"
-       data-width="0.030in"
-       fill="none"
-       stroke="#ff00ff"
-       stroke-width="1"
-       d="M 1538.91 104.25 L 1425.71 38.83 L 1421.37 106.60" />
     <path
        id="noborder-g-tail"
        inkscape:label="noborder - G tail crosses the lower divider"
