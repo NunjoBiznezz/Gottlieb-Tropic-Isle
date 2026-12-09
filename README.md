@@ -13,7 +13,7 @@ the wood.
 
 | Folder / file | What it is |
 |---|---|
-| `stencils/` | **The source artwork.** One SVG per playfield element (outlanes, A/B 10-point panels, pop bumpers, the 50-points circle, the hula girls ...). This is the heart of the project. |
+| `stencils/` | **The source artwork.** One SVG per playfield element (inlanes, A/B 10-point panels, pop bumpers, the 50-points circle, the hula girls ...). This is the heart of the project. |
 | `images/` | Photos of the original playfield: the raw photos, close-ups of each element, and straightened, true-scale (300 dpi) reference images that line up with the matching stencil. |
 | `playfield-whole.png` | The whole board, stitched from the photos. |
 | `playfield-rectified.png` | The whole board straightened to a true rectangle at 100 dpi (1 px = 0.01 in from the top-left corner). Used to measure where each piece sits. |
@@ -40,7 +40,7 @@ belongs to:
 | **Center** | CL | CC | CR |
 | **Lower** | LL | LC | LR |
 
-So `UC outlanes.svg` is the top lanes in the upper centre, and `CR red girl.svg` is
+So `UC inlanes.svg` is the top lanes in the upper centre, and `CR red girl.svg` is
 the girl in the red sarong in the centre right. Parts used in several places
 (`pop bumper.svg`, one stencil for all four pops) have no grid code.
 
@@ -115,6 +115,6 @@ cutting, Python for the scripts, and an airbrush for the paint.
 
 ## Status
 
-A work in progress. Drawn so far: the upper lanes (`UC outlanes`, `UC yellow arch`),
+A work in progress. Drawn so far: the upper lanes (`UC inlanes`, `UC yellow arch`),
 the A, B, C and D 10-point panels, the pop bumpers, the 50-points circle, the dark-haired
 and red girls, the three monkeys (`CC monkeys`), the two bottom monkeys with their arrows and 10 POINTS WHEN LIT captions (`LC monkeys`; the captions with their yellow fields also on their own in `LC 10 points when lit`), the ON PURPLE / ON GREEN pop-bumper panels, the two bottom slingshots (`LL sling`, `LR sling`), the two SPECIAL WHEN LIT bursts (`LL` / `LR special when lit`), the bottom-centre rollover (`LC 20 points except 200 when lit`), the Gottlieb logo banner with TROPIC ISLE (`LC Gottlieb logo`), and the two bottom yellow bands below the slings with their 50 POINTS captions and arrows (`LL` / `LR 50 points`). The blue sky and sea in the middle, with clouds, horizon and waves, split left and right (`CL` / `CR blue background`). `Tropic Isle project notes.md` has the current state of each piece.

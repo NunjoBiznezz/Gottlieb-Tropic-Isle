@@ -134,6 +134,7 @@ def geom_d(geom, x0, y0, tol=1.5, sharpen=False):
             segs = CF.fit_closed(P, tol=tol, sharpen=sharpen); nodes += len(segs); ds.append(CF.to_d(segs))
     return ' '.join(ds), nodes
 def write_piece(name, colour, geom, note, sharpen=False, tol=1.5):
+    geom = geom.difference(LAMPS)
     gx0, gy0, gx1, gy1 = geom.bounds
     x0, y0 = np.floor(gx0 * 100) / 100 - 0.05, np.floor(gy0 * 100) / 100 - 0.05
     x1, y1 = np.ceil(gx1 * 100) / 100 + 0.05, np.ceil(gy1 * 100) / 100 + 0.05
@@ -193,7 +194,7 @@ R_POP = 1.36             # pop outer ring: centreline R 1.368in, 0.042in wide ->
 circles = unary_union([Point(c).buffer(R_DISC, 256) for c in POPS])
 exact = unary_union([Point(c).buffer(2.09, 256) for c in POPS])
 pops = unary_union([Point(c).buffer(R_POP, 256) for c in POPS])
-hull = Polygon([POPS[2], POPS[0], (9.12, 10.9), POPS[1], POPS[3], (12.6, 18.0), (5.7, 18.0)])   # pop centres, under the outlanes' red point, down beside the 50 points circle
+hull = Polygon([POPS[2], POPS[0], (9.12, 10.9), POPS[1], POPS[3], (12.6, 18.0), (5.7, 18.0)])   # pop centres, under the inlanes' red point, down beside the 50 points circle
 wood = hull.difference(exact)            # the stained wood between the discs (monkeys) - kept open
 mid = grow_under_fg(is_('brown'), 0.3, box(2, 10.5, 16.3, 18.6))
 mid_g = to_geom(clean(mid)).intersection(hull)     # (only used to keep the CC blue out of the wood)
@@ -229,6 +230,13 @@ dome = dome.difference(below)
 print('  dome bottom: line %.3f,%.3f - %.3f,%.3f (the band ends)' % (xL, yL, xR, yR))
 print('  dome sides: left x = %.3f*y %+.3f, right x = %.3f*y %+.3f (fitted on the bands, rows %.2f-%.2f)' % (aL[0], aL[1], aR[0], aR[1], ys[0], ys[-1]))
 WOOD = unary_union([exact, dome, wood])     # stained wood: no background runs into it
+# lamp insert holes (Doug, 2026-12-08): no paint over them. Board inches, centre x, y and diameter,
+#   the same circles as the registration holes in the pieces named.
+LAMPS = unary_union([Point(x, y).buffer(d / 2, 256) for x, y, d in [
+    (6.6107, 29.7514, 1.216), (11.6317, 29.7266, 1.200),    # LC monkeys holes 1 / 2 (under the coconuts)
+    (1.7406, 25.7014, 1.057), (16.4983, 25.6902, 1.040),    # LL / LR special when lit, hole 1
+    (7.6230, 16.8720, 1.009), (10.6333, 16.8597, 1.009),    # CC 50 points holes 1 / 2
+]])
 
 # 3 CC blue: between CL and CR blue background, round the circle and the girls' heads
 lim = box(5.8, 10.8, 13.6, 20.6)
