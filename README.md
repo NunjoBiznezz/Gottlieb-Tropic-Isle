@@ -60,7 +60,7 @@ Every source SVG follows the same rules:
 ## Colours
 
 All stencils share one palette, kept in `palette.json`: red, yellow, black, cream,
-white, brown, blue, green and skin. For each colour it records:
+white, brown, blue, green and tan. For each colour it records:
 
 - `hex` - the colour drawn in the SVGs,
 - `sampled` - what the (faded) photos show, for reference,

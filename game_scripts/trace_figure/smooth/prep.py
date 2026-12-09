@@ -11,7 +11,7 @@ for k in ids:
   open('/tmp/L.svg','w').write(t)
   subprocess.run(['rsvg-convert','-w',str(W),'-b','black','/tmp/L.svg','-o','/tmp/L.png'],check=True)
   Z[k]=cv2.imread('/tmp/L.png').max(2)>20
-fig=np.zeros_like(Z['skin'])
+fig=np.zeros_like(Z['tan'])
 for k in ids: fig|=Z[k]
 l,n=ndi.label(fig); sz=ndi.sum(fig,l,range(1,n+1)); fig=l==(np.argmax(sz)+1)
 # seams between abutting layer paths leave hairline gaps: close them and fill small holes

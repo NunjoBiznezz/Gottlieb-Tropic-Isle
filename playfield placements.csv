@@ -1,5 +1,4 @@
 file,origin_x_in,origin_y_in,rotation_deg,include,recolour,notes
-CC blue background.svg,5.700,29.790,0,yes,,"game_scripts/backgrounds/build.py; top-left 5.700, 12.210in from the board top"
 CC grass background.svg,-0.030,24.050,0,yes,,"game_scripts/backgrounds/build.py; top-left -0.030, 17.950in from the board top"
 LC lagoon background.svg,-0.050,15.200,0,yes,,"game_scripts/backgrounds/build.py; top-left -0.050, 26.800in from the board top"
 LC sand background.svg,-0.050,21.450,0,yes,,"game_scripts/backgrounds/build.py; top-left -0.050, 20.550in from the board top"

@@ -14,7 +14,7 @@ def clean(m,minarea):
   l,n=ndi.label(m); s=ndi.sum(m,l,range(1,n+1)); return np.r_[False,s>=minarea][l]
 black=clean(black,25)
 cols={}
-for k in ['skin','yellow','red','blue','white']:
+for k in ['tan','yellow','red','blue','white']:
   old=A.get(k,np.zeros_like(Z))
   # old layers were trapped; strip trap by removing black overlap
   cols[k]=((old&~black)&~Z)|(Hh[k]&Z&~black)

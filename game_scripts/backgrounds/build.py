@@ -10,7 +10,6 @@ every other piece):
                                  measured) joined by the brown behind the CC monkeys
   LC brown dome background.svg  brown: the dome round the Gottlieb logo (circle from the notes,
                                  sides = inner edges of the LL/LR 50 points bands)
-  CC blue background.svg        blue: sky/sea between CL and CR blue background
   CC grass background.svg       green: the grass behind the girls
   LC lagoon background.svg      blue: the water round the bottom monkeys
   LC sand background.svg        yellow: the yellow under the lower half, from the grass down
@@ -37,7 +36,7 @@ SVGNS = 'http://www.w3.org/2000/svg'; INK = 'http://www.inkscape.org/namespaces/
 ET.register_namespace('', SVGNS); ET.register_namespace('inkscape', INK)
 ET.register_namespace('sodipodi', 'http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd'); ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
 DPI = 100; U = 300.0
-NEW = ['CC diamonds', 'CC pop discs background', 'LC brown dome background', 'CC blue background',
+NEW = ['CC diamonds', 'CC pop discs background', 'LC brown dome background',
        'CC grass background', 'LC lagoon background', 'LC sand background']
 
 # ---------------------------------------------------------------- the board photo, classified
@@ -238,13 +237,8 @@ LAMPS = unary_union([Point(x, y).buffer(d / 2, 256) for x, y, d in [
     (7.6230, 16.8720, 1.009), (10.6333, 16.8597, 1.009),    # CC 50 points holes 1 / 2
 ]])
 
-# 3 CC blue: between CL and CR blue background, round the circle and the girls' heads
-lim = box(5.8, 10.8, 13.6, 20.6)
-seed = is_('blue') & lim & ~fg
-cc_blue = grow_under_fg(seed, 0.35, lim) | (bg_blue & cv2.dilate(seed.astype(np.uint8), disk(0.1)).astype(bool) & lim)
-cc_blue_g = sliver_fill(to_geom(clean(cc_blue, min_area_in2=0.05), sigma=1.5)).difference(discs_edge.union(mid_g)).simplify(0.006)
-cc_blue_g = open_cream(cc_blue_g)
-placed.append(write_piece('CC blue background', 'blue', cc_blue_g, 'the sky/sea between CL and CR blue background (behind the pops, 50 points circle and girls), stopping at the pop discs (wood).', tol=2.5))
+# 3 CC blue: dropped (Doug, 2026-12-09) - the colour trace was poor (cut straight at its box, ran
+#   onto the 50 points rim and the blonde girl's hair). To be redrawn.
 
 # 4 grass
 lim = box(0, 18.0, 20.25, 24.8)
@@ -335,7 +329,8 @@ diamonds_row = ('CC diamonds.svg', dx0, dy0)
 # ---------------------------------------------------------------- placement rows (backgrounds first = bottom)
 rows = list(csv.DictReader(open(CFG['placements'], newline='')))
 fields = list(rows[0].keys())
-DROPPED = ['CC pop discs background.svg', 'LC brown dome background.svg']   # wood, no longer pieces
+DROPPED = ['CC pop discs background.svg', 'LC brown dome background.svg',   # wood, no longer pieces
+           'CC blue background.svg']   # poor trace, to be redrawn
 rows = [r for r in rows if r['file'] not in [p[0] for p in placed] + [diamonds_row[0]] + DROPPED]
 f, x, y = diamonds_row
 rows.append(dict({k: '' for k in fields}, file=f, origin_x_in='%.3f' % x, origin_y_in='%.3f' % (BH - y), rotation_deg='0', include='yes',

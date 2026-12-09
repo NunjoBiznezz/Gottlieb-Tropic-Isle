@@ -10,6 +10,6 @@
     "brown": {"hex": "#6b4124", "sampled": "#684024", "paint": ""},
     "blue": {"hex": "#2f8299", "sampled": "#3a7c8f", "paint": ""},
     "green": {"hex": "#1f6b4a", "sampled": "#22674a", "paint": ""},
-    "skin": {"hex": "#e3b47e", "sampled": "#dcae73", "paint": ""}
+    "tan": {"hex": "#e3b47e", "sampled": "#dcae73", "paint": ""}
   }
 }

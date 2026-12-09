@@ -62,24 +62,24 @@ key=fig&~cv2.erode(fig.astype(np.uint8),disk(5)).astype(bool)   # outer keyline 
 black=clean(black|key,30,0.8)
 red=clean((L==RD)&fig,40); yel=clean((L==YE)&fig,60); blu=clean(hairblue&~hb_dark&fig,80)
 red&=~black; yel&=~black&~red; blu&=~black&~red&~yel
-skin=fig&~black&~red&~yel&~blu
-skin=clean(skin,60)
-ls,n=ndi.label(skin); sz=ndi.sum(skin,ls,range(1,n+1))
+tan=fig&~black&~red&~yel&~blu
+tan=clean(tan,60)
+ls,n=ndi.label(tan); sz=ndi.sum(tan,ls,range(1,n+1))
 HZb=np.zeros((h,w),bool); HZb[60:470,380:760]=True; HZb&=~(FZ>0)
 for i in range(n):
   if sz[i]<8000:
     m=ls==i+1
-    if (m&HZb).sum()>0.5*sz[i]: skin&=~m; blu|=m
-m=skin&(TOP>0); skin&=~m; black|=m&(labf[:,:,0]<125); blu|=m&(labf[:,:,0]>=125)
+    if (m&HZb).sum()>0.5*sz[i]: tan&=~m; blu|=m
+m=tan&(TOP>0); tan&=~m; black|=m&(labf[:,:,0]<125); blu|=m&(labf[:,:,0]>=125)
 black=clean(black,30,0.8); blu=blu&~black; blu[480:]=False; blu=clean(blu,150)
 T=4  # 0.013in trap under black
 out={}
-for k,m in [('skin',skin),('yellow',yel),('red',red),('blue',blu)]:
+for k,m in [('tan',tan),('yellow',yel),('red',red),('blue',blu)]:
   out[k]=(m|(cv2.dilate(m.astype(np.uint8),disk(T)).astype(bool)&black))&fig
 out['black']=black
 np.savez_compressed('layers.npz',**out)
-pal={'skin':(141,184,230),'yellow':(44,172,226),'red':(30,40,184),'blue':(153,130,47),'black':(20,23,26)}
+pal={'tan':(141,184,230),'yellow':(44,172,226),'red':(30,40,184),'blue':(153,130,47),'black':(20,23,26)}
 vis=np.full((h,w,3),200,np.uint8); vis[:]=(170,190,150)
-for k in ['skin','yellow','red','blue','black']: vis[out[k]]=pal[k]
+for k in ['tan','yellow','red','blue','black']: vis[out[k]]=pal[k]
 cv2.imwrite('layers.png',vis)
 cv2.imwrite('layers_small.jpg',cv2.resize(np.hstack([a,vis]),None,fx=0.45,fy=0.45))

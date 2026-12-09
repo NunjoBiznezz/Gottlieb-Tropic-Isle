@@ -49,7 +49,7 @@ def circ(cx,cy,r):
 out=['<?xml version="1.0" encoding="UTF-8"?>',
 f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="{W/300:.3f}in" height="{H/300:.3f}in" viewBox="0 0 {W:.1f} {H:.1f}">']
 tot={}
-for k in [k for k in ['skin','white','yellow','red','blue','black'] if k in Z.files]:
+for k in [k for k in ['tan','white','yellow','red','blue','black'] if k in Z.files]:
   d,n=layer_path(Z[k]); tot[k]=n
   out.append(f'<g inkscape:groupmode="layer" id="{k}" inkscape:label="{k}">')
   out.append(f'<path id="{k}-fill" inkscape:label="{k}" fill="{pal[k]["hex"]}" fill-rule="evenodd" d="{d}"/>')

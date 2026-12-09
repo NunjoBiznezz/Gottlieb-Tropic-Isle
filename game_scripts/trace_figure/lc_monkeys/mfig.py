@@ -11,7 +11,7 @@ def comps(m,thr,big=True):
 is_=lambda k:L==I[k]
 yy,xx=np.mgrid[0:h,0:w]
 cut=np.zeros((h,w),np.uint8); cv2.fillPoly(cut,[np.int32([(893,40),(890,150),(905,200),(915,240),(940,262),(1100,262),(1100,40)])],1); LEG=cut.astype(bool)
-bg=is_('blue')|is_('wood')|comps(is_('white'),4000)|comps(is_('yellow'),40000)|(comps(is_('skin'),60000)&~(~LEG&(xx>600)&(xx<1000)&(yy<360)))
+bg=is_('blue')|is_('wood')|comps(is_('white'),4000)|comps(is_('yellow'),40000)|(comps(is_('tan'),60000)&~(~LEG&(xx>600)&(xx<1000)&(yy<360)))
 # arc centre lines
 cL=np.polyfit(*np.load('PLc.npy').T,5); cR=np.polyfit(*np.load('PRc.npy').T,5)
 xs=np.arange(1300,1600,0.25); d=np.polyval(cL,xs)-np.polyval(cR,xs); i=np.argmin(abs(d)); VX=xs[i]; VY=np.polyval(cL,VX)
@@ -27,7 +27,7 @@ band=((dL<26)&(xx<=VX+1))|((dR<26)&(xx>=VX-1))
 cand=~bg
 polys={'green':(60,60,1620,1150),'red':(1440,60,2905,1320)}
 seeds={'green':(700,620),'red':(2000,650)}
-own={'green':['green','yellow','skin','red','white','black'],'red':['red','yellow','skin','white','black']}
+own={'green':['green','yellow','tan','red','white','black'],'red':['red','yellow','tan','white','black']}
 FIG={}
 for n,(x0,y0,x1,y1) in polys.items():
   P=np.zeros((h,w),bool); P[y0:y1,x0:x1]=True
@@ -37,8 +37,8 @@ for n,(x0,y0,x1,y1) in polys.items():
   c&=~comps(is_(other),400)    # other monkey's body colour (tails)
   if n=='green': c&=~(is_('red')&(xx>1380))
   # in the arc band keep only the feet colours
-  c&=~(band&~(is_('skin')|is_('yellow')|(is_('green') if n=='green' else False)))
-  c&=~(band&is_('yellow')&~dil(is_('skin'),12))
+  c&=~(band&~(is_('tan')|is_('yellow')|(is_('green') if n=='green' else False)))
+  c&=~(band&is_('yellow')&~dil(is_('tan'),12))
   l,nl=ndi.label(c); sx,sy=seeds[n]; z=l==l[sy,sx]
   sl_=ndi.sum(c,l,range(1,nl+1)); bl_=ndi.sum(is_('black')&c,l,range(1,nl+1))
   for _ in range(2):   # parts split off from the body by a gap (e.g. a hand on the coconut)

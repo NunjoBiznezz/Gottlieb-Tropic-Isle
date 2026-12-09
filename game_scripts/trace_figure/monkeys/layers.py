@@ -18,7 +18,7 @@ seeds={'red':[(300,800)],'blue':[(1000,560),(830,680)],'green':[(1850,800)]}
 heads={'red':(300,520,420,640),'blue':(800,20,1250,320),'green':(1640,520,1800,600)}
 RLL=cv2.cvtColor(cv2.imread('rendL.png'),cv2.COLOR_BGR2LAB)[:,:,0]
 blk=((RL==I['black'])|(RLL<110))&~ring; lb,nb=ndi.label(blk); objs=ndi.find_objects(lb)
-COL=['red','yellow','cream','skin','blue','green']
+COL=['red','yellow','cream','tan','blue','green']
 out={k:np.zeros((h,w),bool) for k in COL+['black','white']}
 FIG=np.zeros((h,w),bool)
 OWN={}
@@ -49,10 +49,10 @@ for n in seeds:
   fig&=~(rr<RO-6)
   l2,_=ndi.label(fig); keep=np.unique(l2[z&fig]); keep=keep[keep>0]; fig=np.isin(l2,keep)
   # colour labels from rendition
-  cmap={'red':'red','yellow':'yellow','skin':'cream' if n=='red' else 'skin','blue':'blue','green':'green'}
+  cmap={'red':'red','yellow':'yellow','tan':'cream' if n=='red' else 'tan','blue':'blue','green':'green'}
   lab=np.full((h,w),-1,np.int8)
   for k,v in cmap.items(): lab[(RL==I[k])&fig]=COL.index(v)
-  okc={'red':['red','yellow','cream'],'blue':['blue','yellow','skin','red'],'green':['green','yellow','skin','red']}[n]
+  okc={'red':['red','yellow','cream'],'blue':['blue','yellow','tan','red'],'green':['green','yellow','tan','red']}[n]
   for i,k in enumerate(COL):
     if k not in okc: lab[lab==i]=-1
   if n=='red':   # pale interior patches (belly, ear) read cream on the board
@@ -70,19 +70,19 @@ for n in seeds:
   known=(lab>=0)&~nb_&fig
   _,idx=ndi.distance_transform_edt(~known,return_indices=True)
   L2=lab[idx[0],idx[1]]
-  if n!='red':   # rendition halo read as skin where the board is dark (green/blue fur or worn wood)
-    bad=(lab==COL.index('skin'))&(PL<135)
+  if n!='red':   # rendition halo read as tan where the board is dark (green/blue fur or worn wood)
+    bad=(lab==COL.index('tan'))&(PL<135)
     bad=cv2.morphologyEx(u8(bad),cv2.MORPH_OPEN,disk(2)).astype(bool)
-    if n=='green':   # damaged/haloed areas: skin only on the hands and foot
+    if n=='green':   # damaged/haloed areas: tan only on the hands and foot
       okb=np.zeros((h,w),bool)
       for (a1,b1,c1,d1) in [(1700,540,1900,660),(1880,1050,2020,1180),(1540,885,1650,960),(1940,1290,2130,1450)]: okb[b1:d1,a1:c1]=True
-      bad|=(lab==COL.index('skin'))&~okb
+      bad|=(lab==COL.index('tan'))&~okb
     lab[bad]=-1
     known=(lab>=0)&~nb_&fig
     _,idx=ndi.distance_transform_edt(~known,return_indices=True)
     L2=lab[idx[0],idx[1]]
   # tiny pale islands (halo anti-aliasing in the rendition) -> nearest other colour
-  for pk in ('skin','cream'):
+  for pk in ('tan','cream'):
     pi=COL.index(pk); pm=(L2==pi)&fig; lp,np_=ndi.label(pm); sp=ndi.sum(pm,lp,range(1,np_+1)); thick=ndi.sum(ero(pm,6),lp,range(1,np_+1))
     sm=np.r_[False,(sp<400)|(thick<0.08*sp)][lp]
     if sm.any():
@@ -106,7 +106,7 @@ for n in seeds:
 c=out['cream']; lc,nc=ndi.label(c); sc=ndi.sum(c,lc,range(1,nc+1)); small=np.r_[False,sc<500][lc]
 out['red']|=small&~out['black']; out['cream']&=~small
 np.savez_compressed('layers.npz',**out); np.save('fig.npy',FIG); np.savez_compressed('owner.npz',**OWN)
-pal={'white':(224,235,242),'red':(30,40,184),'yellow':(44,172,226),'cream':(139,201,240),'skin':(126,180,227),'blue':(153,130,47),'green':(74,107,31),'black':(20,23,26)}
+pal={'white':(224,235,242),'red':(30,40,184),'yellow':(44,172,226),'cream':(139,201,240),'tan':(126,180,227),'blue':(153,130,47),'green':(74,107,31),'black':(20,23,26)}
 ph=cv2.imread('comp.png'); vis=ph.copy()
-for k in ['white','cream','skin','yellow','red','blue','green','black']: vis[out[k]]=pal[k]
+for k in ['white','cream','tan','yellow','red','blue','green','black']: vis[out[k]]=pal[k]
 cv2.imwrite('lay_vis.png',vis); cv2.imwrite('lay_vis_s.jpg',cv2.resize(vis,None,fx=0.4,fy=0.4))

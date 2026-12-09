@@ -3,7 +3,7 @@ from scipy import ndimage as ndi
 r=cv2.imread('rend.png'); h,w=r.shape[:2]
 def disk(k): return cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*k+1,2*k+1))
 u8=lambda m:m.astype(np.uint8)
-refs={'white':['e4e6da','f4f4ee'],'skin':['e3ae8e','ba9983'],'red':['bb281f','721914'],'green':['007a4c','2f3f30'],
+refs={'white':['e4e6da','f4f4ee'],'tan':['e3ae8e','ba9983'],'red':['bb281f','721914'],'green':['007a4c','2f3f30'],
  'yellow':['d2c559'],'black':['030303','221d17','5d5b4f'],'blue':['3fa6d0','2b6881'],'wood':['bc6336','897b5f']}
 names=list(refs);R=[];C=[]
 for i,n in enumerate(names):
@@ -32,7 +32,7 @@ wd=(L==I['wood']); lw2,n2=ndi.label(wd); sz2=ndi.sum(wd,lw2,range(1,n2+1)); big|
 big=cv2.morphologyEx(u8(big),cv2.MORPH_OPEN,disk(12)).astype(bool)
 E|=u8(cv2.dilate(u8(big),disk(14))>0)
 HAIRZ=np.zeros((h,w),bool); HAIRZ[0:1050,1300+DX:2200+DX]=True
-seed=np.isin(L,[I['black'],I['skin'],I['red']])|(HAIRZ&(L==I['yellow']))
+seed=np.isin(L,[I['black'],I['tan'],I['red']])|(HAIRZ&(L==I['yellow']))
 LEIZ=np.zeros((h,w),bool); LEIZ[560:1520,1560:2110]=True
 seed|=LEIZ&np.isin(L,[I['white'],I['blue']])
 seed&=(E==0)

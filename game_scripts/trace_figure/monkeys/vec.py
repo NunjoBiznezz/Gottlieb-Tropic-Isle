@@ -37,7 +37,7 @@ OW=np.load('owner.npz'); MON=['red','blue','green']
 lbl=np.zeros(Z['black'].shape,np.int8)-1
 for i,mn in enumerate(MON): lbl[OW[mn]]=i
 _,ix=ndi.distance_transform_edt(lbl<0,return_indices=True); OWNER=lbl[ix[0],ix[1]]
-for k in ['white','cream','skin','yellow','red','blue','green','black']:
+for k in ['white','cream','tan','yellow','red','blue','green','black']:
   if k not in Z.files or not Z[k].any(): continue
   out.append(f'<g inkscape:groupmode="layer" id="{k}" inkscape:label="{k}">')
   tot[k]={}

@@ -35,7 +35,7 @@ out=['<?xml version="1.0" encoding="UTF-8"?>',
 f'<!-- LC monkeys: page origin on the board x {x0/300+X0B:.2f}in, y {y0/300+Y0B:.2f}in. 300 units = 1 in. -->',
 f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="{W/300:.3f}in" height="{H/300:.3f}in" viewBox="0 0 {W:.1f} {H:.1f}">']
 tot={}
-for k in ['white','skin','yellow','red','green','black']:
+for k in ['white','tan','yellow','red','green','black']:
   items=[e for e in ORDER if k in EL[e] and EL[e][k][y0:y1,x0:x1].any()]
   if not items: continue
   out.append(f'<g inkscape:groupmode="layer" id="{k}" inkscape:label="{k}">')

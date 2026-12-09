@@ -2,7 +2,7 @@ import cv2,numpy as np
 from scipy import ndimage as ndi
 def disk(r): return cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
 A=dict(np.load('layers.npz')); fig=np.load('fig.npy'); h,w=fig.shape
-black=A['black']; cols=['skin','white','yellow','red','blue']
+black=A['black']; cols=['tan','white','yellow','red','blue']
 lab=np.full((h,w),-1,np.int8)
 for i,k in enumerate(cols): lab[A[k]&~black]=i
 u8=lambda m:m.astype(np.uint8)

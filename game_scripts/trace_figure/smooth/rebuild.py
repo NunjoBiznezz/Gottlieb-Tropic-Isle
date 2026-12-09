@@ -78,9 +78,9 @@ smoothz=(zone==0)
 acc=np.stack([cv2.GaussianBlur(((LL==i)&nf).astype(np.float32),(0,0),4 ) for i in range(len(cols))])
 LS=np.argmax(acc,0)
 LL=np.where(smoothz,LS,LL)
-# small colour specks on the arms/legs (trace noise) become skin
+# small colour specks on the arms/legs (trace noise) become tan
 for i in range(1,len(cols)):
-  if cols[i]=='white': continue   # skin highlight streaks are real art
+  if cols[i]=='white': continue   # tan highlight streaks are real art
   m=(LL==i)&nf
   lm,nm=ndi.label(m); sz=ndi.sum(m,lm,range(1,nm+1)); lim=ndi.mean(LIMB,lm,range(1,nm+1))
   bad=np.r_[False,(sz<1500)&(lim>0.5)][lm]; LL[bad]=0
@@ -92,7 +92,7 @@ for i,k in enumerate(cols):
   out[k]=(m|(cv2.dilate(u8(m),disk(T)).astype(bool)&nb))&nf
 out['black']=nb
 np.savez_compressed('new.npz',fig=nf,**out)
-pal={'cream':(200,235,245),'skin':(126,180,227),'white':(255,255,255),'yellow':(44,172,226),'red':(30,40,184),'blue':(153,130,47),'black':(20,23,26)}
+pal={'cream':(200,235,245),'tan':(126,180,227),'white':(255,255,255),'yellow':(44,172,226),'red':(30,40,184),'blue':(153,130,47),'black':(20,23,26)}
 vis=np.full((h,w,3),255,np.uint8)
 for k in cols+['black']: vis[out[k]]=pal[k]
 cv2.imwrite('new_vis.png',vis)

@@ -11,7 +11,7 @@ names=json.load(open('names.json')); I={n:i for i,n in enumerate(names)}
 L=np.load('RL.npy'); h,w=L.shape; is_=lambda k:L==I[k]
 yy,xx=np.mgrid[0:h,0:w]
 F=np.load('mfig.npz'); A=np.load('arcs.npz'); VX=float(A['VX'])
-COL=['skin','yellow','red','green','black','white']
+COL=['tan','yellow','red','green','black','white']
 EL={}   # element -> {colour: mask}
 SIL={}
 # ---------------- monkeys ----------------
@@ -19,10 +19,10 @@ for n in ['green','red']:
   fig=sm(F[n],1.6)
   fig=dropsmall(fig,300)
   fig=ndi.binary_fill_holes(fig)
-  okc={'green':['green','yellow','skin','red','white'],'red':['red','yellow','skin','white']}[n]
+  okc={'green':['green','yellow','tan','red','white'],'red':['red','yellow','tan','white']}[n]
   lab=np.full((h,w),-1,np.int8)
   for k in okc: lab[is_(k)&fig]=COL.index(k)
-  lab[is_('wood')&fig]=COL.index('skin')   # pale hands read as wood in the rendition
+  lab[is_('wood')&fig]=COL.index('tan')   # pale hands read as wood in the rendition
   rblack=is_('black')&fig; W=6
   inner=ero(fig,10)
   bint=cv2.morphologyEx(u8(rblack&inner),cv2.MORPH_OPEN,disk(1)).astype(bool)
@@ -86,9 +86,9 @@ for side,b10,bwl in [('left',(100,1150,860,1380),(850,1140,1160,1370)),('right',
   WL=letters(bwl,['black']); WL=cv2.morphologyEx(cv2.morphologyEx(u8(WL),cv2.MORPH_OPEN,disk(2)),cv2.MORPH_CLOSE,disk(2)).astype(bool)
   EL[f'{side} when lit']={'black':sm(WL,1.0)}
 np.savez_compressed('elements.npz',**{f'{e}|{k}':v for e,d in EL.items() for k,v in d.items()})
-pal={'white':(224,235,242),'red':(30,40,184),'yellow':(44,172,226),'skin':(126,180,227),'green':(74,107,31),'black':(20,23,26)}
+pal={'white':(224,235,242),'red':(30,40,184),'yellow':(44,172,226),'tan':(126,180,227),'green':(74,107,31),'black':(20,23,26)}
 ph=cv2.imread('comp.png'); vis=np.full_like(ph,200); vis2=ph.copy()
-for k in ['white','skin','yellow','red','green','black']:
+for k in ['white','tan','yellow','red','green','black']:
   for e,d in EL.items():
     if k in d: vis[d[k]]=pal[k]; vis2[d[k]]=pal[k]
 cv2.imwrite('build_vis.png',vis); cv2.imwrite('build_vis_s.jpg',cv2.resize(vis,None,fx=0.35,fy=0.35,interpolation=cv2.INTER_AREA))
