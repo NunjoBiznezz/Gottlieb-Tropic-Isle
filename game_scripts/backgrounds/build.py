@@ -11,8 +11,9 @@ every other piece):
   LC brown dome background.svg  brown: the dome round the Gottlieb logo (circle from the notes,
                                  sides = inner edges of the LL/LR 50 points bands)
   CC grass background.svg       green: the grass behind the girls
-  LC lagoon background.svg      blue: the water round the bottom monkeys
+  (LC lagoon background.svg     no longer written here - see game_scripts/lagoon/build.py)
   LC sand background.svg        yellow: the yellow under the lower half, from the grass down
+                                 (then run game_scripts/lagoon/build.py --sand-only to open it under the lagoon cream)
 Traced pieces follow the paint edge in playfield-rectified.png where it shows and run under
 any piece drawn on top of them, so nothing is left open between pieces. Placement rows are
 added to (or updated in) playfield placements.csv.
@@ -252,7 +253,10 @@ seed = (is_('blue') | is_('white')) & lim & ~fg
 seed = clean(seed & ~is_('white') | (is_('white') & cv2.dilate(is_('blue').astype(np.uint8), disk(0.08)).astype(bool) & lim & ~fg), min_area_in2=0.1)
 lagoon = to_geom(clean(grow_under_fg(seed, 0.3, lim), open_in=0.04, min_area_in2=0.1, fill_holes_in2=3.0), sigma=2.0)
 lagoon = open_cream(sliver_fill(lagoon)).difference(WOOD).simplify(0.01)
-placed.append(write_piece('LC lagoon background', 'blue', lagoon, 'the water round the bottom monkeys and at the sides behind the slings (solid - the cream ripples are not drawn).', tol=4.0))
+# LC lagoon background is no longer written here (2026-12-09): Doug hand-edited it, and
+#   game_scripts/lagoon/build.py now makes its shoreline, the water outside the slings and the cream.
+#   Its placement row is kept as it is.
+# placed.append(write_piece('LC lagoon background', 'blue', lagoon, '...', tol=4.0))
 
 # 6 sand / yellow: lower half from under the grass to under the bands, board edge to the art edge
 sand = open_cream(Polygon([(0, 20.6), (18.18, 20.6), (18.18, 31.9), (0, 31.9)])).difference(WOOD).simplify(0.005)
