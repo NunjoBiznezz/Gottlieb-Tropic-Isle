@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LC dome edge: the black outline of the wood dome round the Gottlieb logo / 20 POINTS, down to the bottom of the 50 points bands. Its own piece (not part of LC sand background) so it is drawn above the yellow bands and fields in the assembled playfield. Page origin on the board x 5.40in, y 30.90in. 300 units = 1 in. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="7.500in" height="6.450in" viewBox="0 0 2250 1935">
+<g inkscape:groupmode="layer" id="black" inkscape:label="black">
+<path id="black-dome-edge" inkscape:label="dome edge" fill="none" stroke="#1a1714" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt" d="M325.50,1716.00L325.50,1567.50L24.32,772.35C106.18,556.64 249.91,369.90 437.49,235.56C625.07,101.22 848.13,25.27 1078.72,17.21 M1148.22,16.85C1382.13,22.57 1608.97,98.19 1799.51,233.99C1990.05,369.78 2135.56,559.52 2217.29,778.75L1500.00,1798.10L1500.00,1912.00" />
+</g>
+<g inkscape:groupmode="layer" id="holes" inkscape:label="holes (registration)">
+<path id="hole-1" inkscape:label="hole 1 (rollover, 1.045in)" fill="none" stroke="#0077ff" stroke-width="1.5" d="M 1275.15 1466.80 C 1275.15 1553.37 1204.97 1623.55 1118.40 1623.55 C 1031.83 1623.55 961.65 1553.37 961.65 1466.80 C 961.65 1380.23 1031.83 1310.05 1118.40 1310.05 C 1204.97 1310.05 1275.15 1380.23 1275.15 1466.80 Z"/>
+</g>
+</svg>

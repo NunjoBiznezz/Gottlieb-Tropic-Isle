@@ -30,4 +30,5 @@ LL sling.svg,1.58,14.680,0,yes,,"notes (about); above the 50 points band so its 
 LR sling.svg,12.41,14.750,0,yes,,"notes (about); above the 50 points band so its keyline covers the join; top-left 12.410, 27.250in from the board top"
 LC Gottlieb logo.svg,5.76,10.900,0,yes,,"notes/SVG header; top-left 5.760, 31.100in from the board top"
 LC 20 points except 200 when lit.svg,6.45,7.980,0,yes,,"notes/SVG header; top-left 6.450, 34.020in from the board top"
+LC dome edge.svg,5.40,11.100,0,yes,,"the dome outline (was in LC sand background), its own piece so it draws above the bands; top-left 5.400, 30.900in from the board top"
 CC diamonds.svg,4.740,28.370,0,yes,,"game_scripts/backgrounds/build.py; top-left 4.740, 13.630in from the board top"
