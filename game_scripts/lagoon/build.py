@@ -23,7 +23,14 @@ Paint order (as the colour order): cream, then sand yellow, then blue.
 import os, sys, re, io
 HERE = os.path.dirname(os.path.abspath(__file__)); GAME = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(GAME, 'scripts')); import use_venv  # noqa
-import numpy as np, cv2, json, cairosvg
+import numpy as np, cv2, json
+
+import subprocess
+def _svg2png(svg, w, h):
+    """render SVG text to PNG bytes at w x h px with rsvg-convert (same tool as the other game scripts)"""
+    r = subprocess.run(['rsvg-convert', '-w', str(int(w)), '-h', str(int(h))], input=svg if isinstance(svg, bytes) else svg.encode(), capture_output=True)
+    if r.returncode: raise SystemExit('rsvg-convert failed: ' + r.stderr.decode()[:300])
+    return r.stdout
 import xml.etree.ElementTree as ET
 import curvefit as CF
 from svgpathtools import parse_path
@@ -107,7 +114,7 @@ def render_pieces(names=None):
         for sub in list(g):
             if names is not None and (sub.get(INK) or '') not in names: g.remove(sub)
     r.set('viewBox', '%.2f %.2f %d %d' % (OX * U, OY * U, W, H)); r.set('width', str(W)); r.set('height', str(H))
-    png = cairosvg.svg2png(bytestring=ET.tostring(r), output_width=W, output_height=H)
+    png = _svg2png(ET.tostring(r), W, H)
     a = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_UNCHANGED)
     return a[..., 3] > 100
 def filled(m):

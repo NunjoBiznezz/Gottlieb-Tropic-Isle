@@ -21,7 +21,19 @@ added to (or updated in) playfield placements.csv.
 import os, sys, re, io, csv, json
 HERE = os.path.dirname(os.path.abspath(__file__)); GAME = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(GAME, 'scripts')); import use_venv  # noqa
-import numpy as np, cv2, cairosvg
+if '--force' not in sys.argv:
+    sys.exit("This rewrites CC grass, LC sand and their placements rows from scratch - Doug's hand edits\n"
+             "and the sand strands / lagoon openings are lost. The background SVGs are now edited by hand.\n"
+             "Only if a neighbouring piece has moved a lot:  python3 game_scripts/backgrounds/build.py --force")
+
+import numpy as np, cv2
+
+import subprocess
+def _svg2png(svg, w, h):
+    """render SVG text to PNG bytes at w x h px with rsvg-convert (same tool as the other game scripts)"""
+    r = subprocess.run(['rsvg-convert', '-w', str(int(w)), '-h', str(int(h))], input=svg if isinstance(svg, bytes) else svg.encode(), capture_output=True)
+    if r.returncode: raise SystemExit('rsvg-convert failed: ' + r.stderr.decode()[:300])
+    return r.stdout
 import xml.etree.ElementTree as ET
 import curvefit as CF
 from PIL import Image
@@ -59,7 +71,7 @@ def render_cover(keep):
         else:
             for sub in list(g):   # skip the new pieces themselves if they are already placed
                 if (sub.get('{%s}label' % INK) or '') in NEW: g.remove(sub)
-    png = cairosvg.svg2png(bytestring=ET.tostring(r), output_width=int(CFG['board_w_in'] * DPI), output_height=int(BH * DPI))
+    png = _svg2png(ET.tostring(r), int(CFG['board_w_in'] * DPI), int(BH * DPI))
     a = np.asarray(Image.open(io.BytesIO(png)).convert('RGBA'))[:PH, :PW, 3]
     return a > 100
 PAINT = set(CFG['colour_order'])
@@ -71,7 +83,7 @@ def piece_layer_cover(piece, colour):
         if (g.get('{%s}label' % INK) or '') != colour: g.set('style', 'display:none'); continue
         for sub in g:
             if (sub.get('{%s}label' % INK) or '') != piece: sub.set('style', 'display:none')
-    png = cairosvg.svg2png(bytestring=ET.tostring(r), output_width=int(CFG['board_w_in'] * DPI), output_height=int(BH * DPI))
+    png = _svg2png(ET.tostring(r), int(CFG['board_w_in'] * DPI), int(BH * DPI))
     return np.asarray(Image.open(io.BytesIO(png)).convert('RGBA'))[:PH, :PW, 3] > 100
 
 def disk(r_in): r = max(1, int(round(r_in * DPI))); return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
@@ -166,7 +178,7 @@ def silhouette(piece, dpi=200):
         if (g.get('{%s}label' % INK) or '') not in PAINT: g.set('style', 'display:none'); continue
         for sub in g:
             if (sub.get('{%s}label' % INK) or '') != piece: sub.set('style', 'display:none')
-    png = cairosvg.svg2png(bytestring=ET.tostring(r), output_width=int(CFG['board_w_in'] * dpi), output_height=int(BH * dpi))
+    png = _svg2png(ET.tostring(r), int(CFG['board_w_in'] * dpi), int(BH * dpi))
     a = (np.asarray(Image.open(io.BytesIO(png)).convert('RGBA'))[:, :, 3] > 100).astype(np.uint8)
     cs, _ = cv2.findContours(a, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     return unary_union([Polygon(c[:, 0, :] / dpi).buffer(0) for c in cs if len(c) > 8])

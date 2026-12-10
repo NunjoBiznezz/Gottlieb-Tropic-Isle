@@ -244,6 +244,14 @@ General SVG/stencil rules (node counts, circles, corners, posts, masks, stencil 
 - Not drawn (other pieces): the submerged foot's black outline and ankle ring under the leg, and the black shoreline.
 - Segments: blue 1268 (middle 49, sides 110, islands/slots the rest), cream 1100 in 65 shapes. Check: `Claude outputs/LC lagoon check.jpg` (before / after / photo).
 
+### LC sand strands (`game_scripts/sand_strands/build.py`, in `stencils/LC sand background.svg`)
+- The thin tan strands in the yellow sand under the girls (between the grass and the lagoon, round the ON panels and the SPECIAL WHEN LIT flames). Doug (2026-12-09): only this yellow section has them; clear at the left and right, faded in the middle.
+- Added to the sand stencil by `python3 game_scripts/sand_strands/build.py` (run in the game folder; reads the sand in place). Already applied - no need to run it. Only after a backgrounds rebuild (`backgrounds/build.py --force`): `game_scripts/lagoon/build.py --sand-only`, then this.
+- Shapes from the internet rendition (the board is too faded in the middle to trace), registered onto `playfield-rectified.png` (SIFT homography, median 0.013in), taken where it shows tan inside the visible sand; each strand may be nudged up to 0.05in onto the board's strand where the board shows one (1 of 17 moved). Slivers that only hug another piece's edge dropped; strands touching a piece run 0.03in on under it. Traced, not rebuilt - expect +/-0.03in; check in Inkscape against the board, especially the right side.
+- Colour: palette `tan` (same as the girls' skin - closest palette colour to the strands). Layer `tan`: the strands, 0.01in wider than the holes. The yellow path has the strands as holes (marked `data-strand-holes`, placed before the lagoon cream holes so `lagoon/build.py --sand-only` keeps them). Paint order: tan, then the sand yellow.
+- Not in the rendition, so not drawn: a strand at the far left under the C panel / beside the left flame (about x 0.1-0.3in, y 21.6-22.0in) - add by hand if wanted.
+- Segments: tan 732 in 23 shapes; yellow strand holes 829 (31 rings). Check: `Claude outputs/LC sand strands check.jpg` (top: stencil colours over the board; bottom: strand outlines on the board).
+
 ## Whole playfield (`Tropic Isle playfield.svg`)
 - Built by the shared `python3 scripts/build_playfield.py` (run in this folder) from `playfield placements.csv` - don't edit it by hand: change a piece or its CSV row and rebuild. Not a cut file.
 - Placement CSV: origin = the piece's top-left, **Y measured up from the bottom of the board** (the builder's convention; the notes column also gives the position from the top). Optional `recolour` column, e.g. `white:yellow` for the two yellow pops (one `pop bumper.svg` for all four).
@@ -252,6 +260,7 @@ General SVG/stencil rules (node counts, circles, corners, posts, masks, stencil 
 - Check overlay: `Claude outputs/full playfield check.jpg` (stencils on cream beside the board photo).
 
 ### Backgrounds (`game_scripts/backgrounds/build.py`)
+- 2026-12-10: the background SVGs are now hand-edited (Doug's grass edits). Don't rerun this script - it rewrites the grass and sand from scratch. It now refuses to run without `--force`. (A rerun on 2026-12-10 overwrote Doug's grass; restored from git, the overwritten copies are in `Claude outputs/overwritten 2026-12-10/`.)
 - The areas between the pieces, made by `python3 game_scripts/backgrounds/build.py` (after a first build_playfield run; then build again). It rewrites these stencils and their CSV rows - rerun rather than editing them:
   - No brown pieces (Doug, 2026-12-02): the discs round the pops, the pop centres, the area round the CC monkeys and the dome round the Gottlieb logo / 20 POINTS are all stained wood, left open. The old `CC pop discs background` and `LC brown dome background` were moved to `_to_delete/`. The script still works out their shapes (disc circles R 2.09in round each pop; dome = circle centre 9.132, 34.860in R 3.905in between the inner edges of the 50 points bands, down to the line between the band ends) and keeps the other backgrounds out of them.
   - Lamp holes (Doug, 2026-12-08): every background leaves the lamp insert holes open (`LAMPS` in build.py, applied in write_piece): LC monkeys holes 1/2, LL/LR special when lit hole 1, CC 50 points holes 1/2. Only `LC lagoon` and `LC sand` actually covered any; their current files had the holes cut by hand with exact arcs, and a rerun cuts them via shapely + curve fit.
