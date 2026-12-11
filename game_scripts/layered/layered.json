@@ -1,0 +1,33 @@
+{
+  "_about": "Settings for game_scripts/layered/layered_stencils.py (see README.md there). Distances in inches.",
+  "board": "Tropic Isle playfield.svg",
+  "_board": "the master board in the game folder: every piece linked from stencils/, placed and stacked in Inkscape (see README.md). Backgrounds = pieces whose file name contains \"background\"; they must be stacked below all other pieces.",
+  "copies": {
+    "pop bumper yellow.svg": [
+      "pop bumper.svg",
+      "white:yellow"
+    ]
+  },
+  "_copies": "recoloured copies, remade from their source every run (edit the source): the yellow pops are pop bumper.svg with its white layer made yellow. Same cut as the source, so they are not cut again (playfield.json not_sources).",
+  "hollow": [
+    "UL A 10 points.svg",
+    "UR B 10 points.svg",
+    "CL C 10 points.svg",
+    "CR D 10 points.svg",
+    "LL sling.svg",
+    "LR sling.svg",
+    "CL On purple.svg",
+    "CR On green.svg"
+  ],
+  "_hollow": "pieces whose inside is left unpainted: no background is painted anywhere inside their outline",
+  "trap_in": 0.013,
+  "_trap_in": "where two colours meet, the one painted first runs this far under the other",
+  "min_film_in": 0.03,
+  "_min_film_in": "parts of a piece on top narrower than this don't cut the background (no film strip that thin); the piece's own paint covers them",
+  "min_open_in": 0.01,
+  "_min_open_in": "openings of a background narrower than this are left out (and listed): hairline gaps where two pieces nearly touch - check them on the board",
+  "paint_last": [
+    "black"
+  ],
+  "_paint_last": "colours painted over everything: they never cut the backgrounds under them"
+}

@@ -27,14 +27,14 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="in"
      inkscape:zoom="4.5563261"
-     inkscape:cx="506.10952"
-     inkscape:cy="39.61525"
+     inkscape:cx="134.53822"
+     inkscape:cy="180.0793"
      inkscape:window-width="1649"
      inkscape:window-height="898"
      inkscape:window-x="0"
      inkscape:window-y="33"
      inkscape:window-maximized="0"
-     inkscape:current-layer="white" />
+     inkscape:current-layer="yellow" />
   <g
      inkscape:groupmode="layer"
      id="white"
@@ -45,25 +45,26 @@
        fill="#f2ebe0"
        fill-rule="evenodd"
        d="M 481.34 294.96 L 1538.34 103.44 L 1528.17 363.44 L 467.77 549.49 L 481.34 294.96" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="yellow"
+     inkscape:label="yellow">
     <path
        id="white-lower-fold"
        inkscape:label="lower-fold - white"
        fill="#e2ac2c"
        fill-rule="evenodd"
        d="M 469.25 549.23 L 584.31 620.90 L 590.01 546.97 L 469.25 549.23"
-       style="fill:#f2ebe0;fill-opacity:1" />
+       style="fill:#e2ac2c;fill-opacity:1" />
     <path
        id="white-upper-fold"
        inkscape:label="upper-fold - white"
        fill="#e2ac2c"
        fill-rule="evenodd"
        d="M 1426.25 39.83 L 1536.75 103.70 L 1422.01 105.99 L 1426.25 39.83"
-       style="fill:#f2ebe0;fill-opacity:1" />
+       style="fill:#e2ac2c;fill-opacity:1" />
   </g>
-  <g
-     inkscape:groupmode="layer"
-     id="yellow"
-     inkscape:label="yellow" />
   <g
      inkscape:groupmode="layer"
      id="red"
@@ -100,8 +101,7 @@
        stroke-linejoin="miter"
        stroke-miterlimit="10"
        d="M 489.78 125.19 L 1538.91 104.25 L 1522.29 528.93 L 467.22 548.67 Z" />
-
-<path
+    <path
        id="keyline-upper-divider"
        inkscape:label="keyline upper divider (0.020in)"
        fill="none"
@@ -110,8 +110,7 @@
        stroke-linejoin="miter"
        stroke-miterlimit="10"
        d="M 480.68 296.00 L 1538.91 104.25" />
-
-<path
+    <path
        id="keyline-lower-divider"
        inkscape:label="keyline lower divider (0.020in)"
        fill="none"
@@ -120,8 +119,7 @@
        stroke-linejoin="miter"
        stroke-miterlimit="10"
        d="M 467.22 548.67 L 1528.81 362.41" />
-
-<path
+    <path
        id="keyline-fold"
        inkscape:label="keyline fold (0.030in)"
        fill="none"
@@ -130,8 +128,7 @@
        stroke-linejoin="miter"
        stroke-miterlimit="10"
        d="M 467.22 548.67 L 584.83 621.93 L 590.66 546.36" />
-
-<path
+    <path
        id="keyline-tab"
        inkscape:label="keyline tab (0.030in)"
        fill="none"

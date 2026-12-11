@@ -20,11 +20,11 @@ the wood.
 | `Playfield Tropic Isle.jpg` | An internet rendition of the playfield, used as a reference where the original art is worn away. |
 | `palette.json` | **The one palette for every stencil** - see "Colours" below. |
 | `Tropic Isle.gpl` | The same palette as an Inkscape / GIMP swatch file. |
-| `Tropic Isle playfield.svg` | The whole playfield, assembled by `scripts/build_playfield.py` from `playfield placements.csv`: one layer per paint colour, backgrounds underneath. For checking, not cutting. |
-| `playfield placements.csv` | Where each piece sits on the board (position and rotation). |
+| `Tropic Isle playfield.svg` | **The board**: the whole playfield, with every piece *linked* from `stencils/`. Move and stack pieces here; edit their art in their own files. Not cut. See `game_scripts/layered/README.md`. |
+| `playfield placements.csv` | Where each piece sits, written from the board by the scripts. Don't edit it. |
 | `playfield controls.csv` | Tape-measured control points used to line everything up. |
 | `playfield.json` | Game settings read by the scripts (board size, special cases). |
-| `game_scripts/` | Scripts that only apply to Tropic Isle: `apply_palette.py` and the `trace_figure/` scripts used to trace the girls. |
+| `game_scripts/` | Scripts that only apply to Tropic Isle: `apply_palette.py`, the `trace_figure/` scripts used to trace the girls, and `layered/`, which cuts the backgrounds (see "Layered backgrounds" below). |
 | `Photogrids/` | Printable grids to photograph the art over. |
 | `Tropic Isle project notes.md` | The detailed working log: every piece, sizes, line widths, board positions, decisions and lessons learned. |
 | `scripts` | A link to the shared scripts - see "Scripts" below. |
@@ -80,9 +80,19 @@ swatches.
 
 1. Photograph the original art over graph paper, then straighten and scale the photo
    against `playfield-rectified.png`.
-2. Redraw the element as a layered SVG in `stencils/`.
+2. Redraw the element as a layered SVG in `stencils/`, link it into the board and drag it into place.
 3. Generate the cut files: a stencil for each colour.
 4. Cut them on the Silhouette Cameo and airbrush each colour, black keylines last.
+
+### The board and the layered backgrounds (experiment)
+
+`Tropic Isle playfield.svg` is the master board. It links every piece file at its place, and the
+order in Inkscape's Objects panel is what is painted over what. Pieces are placed by dragging
+them over the board photo. The big background areas (sand, lagoon, the blue sky and sea, the
+grass) are drawn as simple shapes that run on under the pieces on top.
+`game_scripts/layered/layered_stencils.py` works out what shows and cuts only that, and writes
+the placements CSV from the board. `bash scripts/stencils.sh` runs it along with everything
+else. **The whole process: `game_scripts/layered/README.md`.**
 
 Cut files are **not stored in this repository**. They are written to a `_generated/`
 folder (ignored by git) and can always be remade from the sources.
@@ -116,5 +126,5 @@ cutting, Python for the scripts, and an airbrush for the paint.
 ## Status
 
 A work in progress. Drawn so far: the upper lanes (`UC inlanes`, `UC yellow arch`),
-the A, B, C and D 10-point panels, the pop bumpers, the 50-points circle, the dark-haired
+the A, B, C and D 10-point panels, the pop bumpers (`pop bumper`, with `pop bumper yellow` remade from it for the two yellow ones) and the black keyline round their wood discs (`CC disc edge`), the 50-points circle, the dark-haired
 and red girls, the three monkeys (`CC monkeys`), the two bottom monkeys with their arrows and 10 POINTS WHEN LIT captions (`LC monkeys`; the captions with their yellow fields also on their own in `LC 10 points when lit`), the ON PURPLE / ON GREEN pop-bumper panels, the two bottom slingshots (`LL sling`, `LR sling`), the two SPECIAL WHEN LIT bursts (`LL` / `LR special when lit`), the bottom-centre rollover (`LC 20 points except 200 when lit`), the Gottlieb logo banner with TROPIC ISLE (`LC Gottlieb logo`), and the two bottom yellow bands below the slings with their 50 POINTS captions and arrows (`LL` / `LR 50 points`). The blue sky and sea in the middle, with clouds, horizon and waves, split left and right (`CL` / `CR blue background`). `Tropic Isle project notes.md` has the current state of each piece.

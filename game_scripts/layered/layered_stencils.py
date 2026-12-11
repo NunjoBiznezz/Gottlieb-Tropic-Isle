@@ -1,0 +1,281 @@
+"""Layered backgrounds (experiment): cut each background colour only where it shows.
+
+    bash scripts/stencils.sh                                   (whole folder: runs this as a game step)
+    python3 game_scripts/layered/layered_stencils.py           (just the backgrounds; run in the game folder)
+    python3 game_scripts/layered/layered_stencils.py --check   (report only, write nothing)
+
+The background pieces (layered.json "backgrounds", bottom to top) are drawn as big simple shapes
+that run on under everything stacked above them: the grass is one green area, the sand one yellow
+area, the lagoon cream sits on its own layer above the blue instead of being cut out of it. This
+script works out what is visible, so the sources never have to describe where pieces meet:
+
+  stacking   backgrounds in the listed order, then every other placed piece above them
+             (positions from the placements CSV). Inside a piece, its layers stack in
+             document order (first layer = bottom).
+  visible    a background colour minus everything stacked above it (openings that only
+             exist because of the trap, or are narrower than min_open_in, are left out):
+               - a piece on top cuts it with its outline (all its paint layers together,
+                 filled solid for a "hollow" piece), pulled in by trap_in, so the background
+                 runs trap_in in under the piece's edge
+               - another background colour on top: if that colour is painted later, it cuts
+                 pulled in by trap_in (this colour runs under it); if it is painted earlier, it
+                 cuts exactly and instead grows trap_in in under this one
+               - paint_last colours (black) never cut anything: they are painted over it all
+               - parts of a cutter narrower than min_film_in are ignored (no film that thin)
+  writes     _generated/layered/<piece>.svg   the background with each colour layer replaced by
+                                              what is cut for it (subpaths that came through
+                                              unchanged are copied node for node, cut edges are
+                                              curve-fitted), holes layer as it was
+             _generated/<piece> - N <colour> stencil.svg   the cut sheets, made from that file
+                                              by the shared make_layer_stencils.py, as for any piece
+             _generated/layered/<game> playfield (layered).svg   the whole board stacked in order
+                                              (backgrounds as cut, pieces as drawn) - for checking
+
+Paint order = colour_order in playfield.json. Background files are listed under "not_sources" in
+playfield.json, so make_all_stencils.py leaves them to this step.
+"""
+import os, sys, re, csv, json, glob, copy, argparse, warnings
+HERE = os.path.dirname(os.path.abspath(__file__)); GAME = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(GAME, 'scripts')); import use_venv  # noqa  (shared Python environment)
+import numpy as np
+import xml.etree.ElementTree as ET
+from shapely.geometry import Polygon, MultiPolygon, LinearRing
+from shapely.ops import unary_union
+from shapely import affinity
+import strokes, curvefit as CF, playfield_config
+sys.path.insert(0, HERE); import board
+
+def is_background(f): return 'background' in f.lower()
+from make_stencils import path_to_rings
+warnings.filterwarnings('ignore', category=RuntimeWarning, module='curvefit')   # harmless divide warnings while fitting
+
+U = 300.0
+SVG = 'http://www.w3.org/2000/svg'; INK = 'http://www.inkscape.org/namespaces/inkscape'
+for _p, _u in (('', SVG), ('inkscape', INK), ('sodipodi', 'http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd'),
+               ('xlink', 'http://www.w3.org/1999/xlink')):
+    ET.register_namespace(_p, _u)
+LABEL = '{%s}label' % INK; MODE = '{%s}groupmode' % INK
+
+# ---------------------------------------------------------------- reading pieces
+def _mat(t):
+    """SVG transform attribute -> 3x3 matrix (translate, scale, matrix, rotate)"""
+    M = np.eye(3)
+    for fn, args in re.findall(r'(\w+)\s*\(([^)]*)\)', t or ''):
+        v = [float(x) for x in re.findall(r'[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?', args)]
+        if fn == 'translate': m = np.array([[1, 0, v[0]], [0, 1, v[1] if len(v) > 1 else 0], [0, 0, 1]])
+        elif fn == 'scale': m = np.diag([v[0], v[1] if len(v) > 1 else v[0], 1])
+        elif fn == 'matrix': m = np.array([[v[0], v[2], v[4]], [v[1], v[3], v[5]], [0, 0, 1]])
+        elif fn == 'rotate':
+            a = np.radians(v[0]); c, s = np.cos(a), np.sin(a); m = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+            if len(v) == 3: m = np.array([[1, 0, v[1]], [0, 1, v[2]], [0, 0, 1]]) @ m @ np.array([[1, 0, -v[1]], [0, 1, -v[2]], [0, 0, 1]])
+        else: raise SystemExit(f'transform {fn}() not handled - apply it in Inkscape first')
+        M = M @ m
+    return M
+
+def path_geom(d, rule='nonzero'):
+    """SVG path data -> shapely area. evenodd: every nested subpath toggles. nonzero: subpaths
+    turning the other way from the biggest one are holes (how Inkscape draws holes)."""
+    rings = [r for r in path_to_rings(d) if len(r) > 2]
+    if rule == 'evenodd':
+        acc = Polygon()
+        for r in rings: acc = acc.symmetric_difference(Polygon(r).buffer(0))
+        return acc
+    pos, neg = [], []
+    for r in rings:
+        a = LinearRing(r).is_ccw if len(r) > 2 else True
+        (pos if a else neg).append(Polygon(r).buffer(0))
+    if sum(p.area for p in neg) > sum(p.area for p in pos): pos, neg = neg, pos
+    return unary_union(pos).difference(unary_union(neg)) if neg else unary_union(pos)
+
+def paint_layers(root, palette):
+    """[(layer element, colour, [(path element, matrix)])] for the top-level layers named after a
+    palette colour, in document order; hidden paths left out"""
+    out = []
+    for g in root:
+        if g.get(MODE) != 'layer': continue
+        lab = (g.get(LABEL) or '').strip()
+        if lab not in palette: continue
+        items = []
+        def walk(e, M):
+            M = M @ _mat(e.get('transform'))
+            if strokes._prop(e, 'display') == 'none': return
+            if e.tag == '{%s}path' % SVG: items.append((e, M))
+            for c in e: walk(c, M)
+        walk(g, np.eye(3))
+        out.append((g, lab, items))
+    return out
+
+def layer_geom(items):
+    gs = []
+    for e, M in items:
+        g = path_geom(e.get('d', ''), strokes._prop(e, 'fill-rule') or 'nonzero')
+        if not np.allclose(M, np.eye(3)):
+            g = affinity.affine_transform(g, [M[0, 0], M[0, 1], M[1, 0], M[1, 1], M[0, 2], M[1, 2]])
+        gs.append(g)
+    return unary_union(gs).buffer(0) if gs else Polygon()
+
+def fill_holes(g):
+    return unary_union([Polygon(p.exterior) for p in getattr(g, 'geoms', [g]) if not p.is_empty])
+
+def opened(g, w):
+    """g without the parts narrower than w"""
+    return g.buffer(-w / 2, join_style=2).buffer(w / 2, join_style=2) if w > 0 else g
+
+# ---------------------------------------------------------------- writing geometry back as paths
+def ring_pts(r): return np.asarray(r.coords)[:-1]
+
+def source_rings(items):
+    """[(subpath d, its ring polygon)] for the subpaths of a layer's untransformed paths, to copy
+    unchanged ones node for node"""
+    out = []
+    for e, M in items:
+        if not np.allclose(M, np.eye(3)): continue
+        d = e.get('d', '')
+        if re.search(r'[a-y]', re.sub(r'e-?\d', '', d)): continue        # only absolute paths can be split
+        for sp in ['M' + x for x in re.split(r'M', d) if x.strip()]:
+            rs = [r for r in path_to_rings(sp) if len(r) > 2]
+            if rs: out.append((sp.strip(), LinearRing(rs[0])))
+    return out
+
+def geom_d(g, src, tol=1.0):
+    """area -> path data: rings matching a source subpath (within 0.5 units) are that subpath,
+    the rest curve-fitted (tol units). Returns (d, copied, fitted, nodes)."""
+    parts, copied, fitted, nodes = [], 0, 0, 0
+    for p in getattr(g, 'geoms', [g]):
+        if p.is_empty: continue
+        for r in [p.exterior] + list(p.interiors):
+            ln = LinearRing(r)
+            hit = None
+            for sp, sr in src:
+                if abs(sr.length - ln.length) > 2 or not sr.envelope.buffer(1).contains(ln.envelope): continue
+                if sr.hausdorff_distance(ln) < 0.5: hit = sp; break
+            if hit:
+                parts.append(hit); copied += 1; nodes += len(re.findall(r'[LC]|(?<=\d)\s+(?=-?\d+\.?\d*,)', hit)); continue
+            P = CF._resample(ring_pts(r), 2.0)
+            if len(P) < 4: continue
+            segs = CF.fit_closed(P, tol=tol, sharpen=True); fitted += 1; nodes += len(segs)
+            parts.append(CF.to_d(segs))
+    return ' '.join(parts), copied, fitted, nodes
+
+# ---------------------------------------------------------------- the model
+def build(cfg, lcfg, palette, quiet=False):
+    BH = cfg['board_h_in']; order = list(cfg['colour_order'])
+    rank = {c: order.index(c) if c in order else -1 for c in palette}
+    trap, mfilm = lcfg['trap_in'] * U, lcfg['min_film_in'] * U
+    last = set(lcfg.get('paint_last', []))
+    pieces = board.read()                     # stacking order, bottom first
+    bgs = [p for p in pieces if is_background(p['file'])]
+    def origin(p): return p['x'] * U, p['y'] * U
+
+    # pieces on top: one outline per placement
+    tops = []
+    for r in pieces:
+        if is_background(r['file']): continue
+        root = strokes.parse(os.path.join('stencils', r['file'])).getroot()
+        rec = dict(x.split(':') for x in (r['recolour'] or '').split(',') if ':' in x)
+        ox, oy = origin(r)
+        by_colour = [(rec.get(c, c), affinity.translate(layer_geom(items), ox, oy).buffer(0)) for _, c, items in paint_layers(root, palette)]
+        fp = unary_union([g for _, g in by_colour])
+        if r['file'] in lcfg.get('hollow', []): fp = fill_holes(fp)
+        tops.append((r['file'], fp, by_colour))
+    top_all = unary_union([g for _, g, _ in tops])
+    top_cut = opened(top_all.buffer(-trap, join_style=2), mfilm)
+
+    # background layers, bottom to top
+    L = []
+    for p in bgs:
+        b = p['file']; path = os.path.join('stencils', b); ox, oy = origin(p)
+        root = strokes.parse(path).getroot()
+        for g, colour, items in paint_layers(root, palette):
+            L.append(dict(piece=b, colour=colour, items=items, ox=ox, oy=oy,
+                          geom=affinity.translate(layer_geom(items), ox, oy)))
+    for k, a in enumerate(L):
+        cut = a['geom'].difference(top_cut)
+        for b in L[k + 1:]:
+            if b['colour'] in last or b['colour'] == a['colour']: continue
+            if rank[b['colour']] > rank[a['colour']]: cut = cut.difference(opened(b['geom'].buffer(-trap, join_style=2), mfilm))
+            else: cut = cut.difference(b['geom'])
+        a['cut'] = cut
+    # a colour painted earlier than one under it grows trap in under it
+    for k, a in enumerate(L):
+        if a['colour'] in last: continue
+        later_below = unary_union([b['cut'] for b in L[:k] if rank[b['colour']] > rank[a['colour']] and b['colour'] not in last])
+        if not later_below.is_empty:
+            a['cut'] = a['cut'].union(a['cut'].buffer(trap).intersection(later_below.buffer(0.01)))
+    mopen = lcfg.get('min_open_in', 0) * U
+    for k, a in enumerate(L):
+        # what really shows (no trap): an opening that only runs under paint put on later is not
+        # needed, and a visible gap narrower than min_open_in is left out (listed: pieces that nearly touch)
+        shows = a['geom'].difference(top_all)
+        for b in L[k + 1:]:
+            if b['colour'] not in last and b['colour'] != a['colour']: shows = shows.difference(b['geom'])
+        wide = opened(shows, mopen) if a['colour'] not in last else shows
+        c = a['cut'].buffer(-0.3).buffer(0.3)
+        ps = [p for p in getattr(c, 'geoms', [c]) if p.area > 0.0005 * U * U]
+        out = [p for p in ps if p.intersection(wide).area < 0.0005 * U * U]
+        narrow = [p for p in out if p.intersection(shows).area >= 0.0005 * U * U]
+        a['cut'] = unary_union([p for p in ps if p not in out])
+        narrow = [p.intersection(shows) for p in narrow]; a['dropped'] = narrow   # report the part that shows
+        a['left_out'] = len(out) - len(narrow)
+    return L, tops, bgs
+
+def build_report(L, lcfg):
+    """print what each background colour covers as drawn and as cut, and the gaps left out"""
+    for a in L:
+        narrow = a['dropped']; out_n = a['left_out']
+        print(f"  {a['piece'][:-4]:26s} {a['colour']:7s} drawn {a['geom'].area / U / U:7.2f} in2   cut {a['cut'].area / U / U:7.2f} in2"
+              + (f"   ({out_n} trap-only bits left out)" if out_n else '')
+              + (f"\n      {len(narrow)} gap(s) under {lcfg['min_open_in']}in wide left out (hairline gaps in or between pieces; check any outside a figure on the board):" if narrow else ''))
+        for p in sorted(narrow, key=lambda p: -p.length)[:12]:
+            q = p.representative_point()
+            print(f"      {p.length / 2 / U:.2f}in long, {2 * p.area / p.length / U:.4f}in wide, at x {q.x / U:.2f}, y {q.y / U:.2f}in from the board top")
+
+
+def write_piece(src, layers, outdir):
+    """the background as cut: each colour layer's paths replaced by one path of its cut area"""
+    tree = ET.parse(src); root = tree.getroot()
+    pal_layers = {(g.get(LABEL) or '').strip(): g for g in root if g.get(MODE) == 'layer'}
+    report = []
+    for a in layers:
+        g = pal_layers[a['colour']]
+        first = next((e for e, _ in a['items']), None)
+        fill = strokes._prop(first, 'fill') if first is not None else ''
+        if not fill or fill == 'none': fill = strokes._prop(first, 'stroke') if first is not None else '#000'
+        d, cp, ft, n = geom_d(affinity.translate(a['cut'], -a['ox'], -a['oy']), source_rings(a['items']))
+        for c in list(g): g.remove(c)
+        if d:
+            ET.SubElement(g, '{%s}path' % SVG, {'id': f"{a['colour']}-cut", LABEL: f"{a['colour']} - as cut (layered)",
+                                                 'fill': fill, 'fill-rule': 'evenodd', 'd': d})
+        report.append(f"{a['colour']} {cp} subpaths copied + {ft} fitted ({n} nodes)")
+    out = os.path.join(outdir, os.path.basename(src))
+    root.insert(0, ET.Comment(' Made by game_scripts/layered/layered_stencils.py from stencils/%s - the background as cut '
+                              '(only where it shows). Do not edit: edit the source and rerun. ' % os.path.basename(src)))
+    tree.write(out, encoding='utf-8', xml_declaration=True)
+    return out, report
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Cut the background pieces only where they show (layered experiment).')
+    ap.add_argument('--outdir', help='where the cut sheets go (default: _generated in the game folder)')
+    ap.add_argument('--check', action='store_true', help='report only, write nothing')
+    a = ap.parse_args([] if argv is None else argv)
+    os.chdir(GAME)
+    cfg = playfield_config.load(); lcfg = json.load(open(os.path.join(HERE, 'layered.json')))
+    palette = json.load(open('palette.json'))['colors']
+    outdir = os.path.abspath(a.outdir or '_generated'); work = os.path.join(outdir, 'layered')
+    board.make_copies(lcfg, palette)
+    L, tops, bgs = build(cfg, lcfg, palette, quiet=True)
+    print(f"Board {board.settings()[2]}: " + ' < '.join(p['file'][:-4] for p in bgs) + f' < the other {len(tops)} pieces')
+    build_report(L, lcfg)
+    if a.check: return
+    board.write_csv(board.read(), cfg)
+    print(f"{cfg['placements']} written from the board")
+    os.makedirs(work, exist_ok=True)
+    import make_layer_stencils
+    for b in [p['file'] for p in bgs]:
+        out, rep = write_piece(os.path.join('stencils', b), [x for x in L if x['piece'] == b], work)
+        print(f'\n== {b[:-4]}: ' + '; '.join(rep))
+        for old in glob.glob(os.path.join(glob.escape(outdir), glob.escape(b[:-4]) + ' - *.svg')): os.remove(old)
+        make_layer_stencils.main([out, '--outdir', outdir])
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

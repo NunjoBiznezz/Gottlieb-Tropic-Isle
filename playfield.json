@@ -2,8 +2,17 @@
   "name": "Tropic Isle",
   "board_w_in": 20.25,
   "board_h_in": 42.0,
-  "not_sources": {},
-  "game_steps": [],
+  "master_svg": "_generated/Tropic Isle playfield (built).svg",
+  "not_sources": {
+    "* background.svg": "a layered background - cut by game_scripts/layered/layered_stencils.py (run as a game step here, or on its own)",
+    "pop bumper yellow.svg": "a recoloured copy of pop bumper.svg (game_scripts/layered/layered.json copies) - cut the white sheet of pop bumper and paint it yellow"
+  },
+  "game_steps": [
+    {
+      "name": "layered backgrounds",
+      "script": "game_scripts/layered/layered_stencils.py"
+    }
+  ],
   "colour_order": [
     "white",
     "cream",
