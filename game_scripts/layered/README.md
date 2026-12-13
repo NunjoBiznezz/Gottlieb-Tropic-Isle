@@ -1,7 +1,7 @@
 # Tropic Isle - the layered process (experiment)
 
 Branch `1-layered-approach`. If it works out, it moves into playfield-tools for every game.
-The shared scripts are not changed: the two scripts here only import some of them.
+The shared scripts are not changed: the scripts here only import some of them.
 
 ## The idea in one paragraph
 
@@ -105,9 +105,52 @@ A background colour is cut where it shows, and runs a little under whatever meet
   as the shapes you see. Don't cut them out of the colour underneath.
 - Its black lines can run on behind pieces: they are cut where the pieces cover them.
 
+## Stacked pieces (figures, 2026-12-12)
+
+The same idea inside one piece. In a **stacked** piece (listed under `stacked` in `layered.json`;
+now the two girls) every colour layer runs on under the layers above it. You draw what you see:
+the tan is the whole body, running under the hair, eyes, lips and top; the red top is one solid
+shape with the white pattern lying on it. Nothing has to follow the shapes on top of it, so when
+you move a black line, nothing under it needs fixing.
+
+- **Layer order in the file = what lies on top** (Objects / Layers panel, bottom = underneath).
+  It is the picture, not the paint order: the girls are stacked tan < yellow < red < blue <
+  white < black, so the white highlights and patterns sit on top of the tan and red.
+- **Paint order** is still `colour_order` in playfield.json (white first). The script works out
+  each cut from both: a colour drawn on top but painted earlier (the white) cuts the colours
+  under it exactly and grows `trap_in` under them; a colour painted later cuts what is under it
+  pulled in by `trap_in`. The sheets are numbered in paint order (`1 white`, `2 tan` ...).
+- **Black cuts too** (`stacked_paint_last` is empty), but only where it is wide: anything
+  narrower than 2 x `trap_in` + `min_film_in` (0.056in) is simply painted over the colour under
+  it. So the outlines and linework don't cut the tan; the hair does.
+- What a colour shows narrower than `min_open_in` is listed and left out, as for the backgrounds.
+  Bits under `stacked_min_area_in2` (default 0.0001in2) count as nothing.
+- Paths stay separate: each path is cut to its share, keeping its id and label (the red girl's
+  `submerged foot`, `left flower` ...), and a path nothing cuts (the black) is copied exactly.
+  Cut edges keep the drawn curves wherever they did not move (`keepcurves.py`).
+- Each piece as cut is saved in `_generated/layered/` (layers in paint order) for checking.
+
+```
+python3 game_scripts/layered/layered_stencils.py --piece "CR red girl.svg"   # only this stacked piece
+```
+`bash scripts/stencils.sh` cuts them as part of the layered step; given just the girl's file it
+skips it and says to use `--piece` (it is under `not_sources` in playfield.json).
+
+### Drawing a stacked piece
+- A colour only has to be right where it shows. Under the paint above it, let it run on in a
+  simple shape (roughly to the middle of an outline).
+- At the outside of the figure the colour still stops inside the outline: if you move the outer
+  black outward by more than about 0.007in, widen the colour under it too.
+- Something lighter lying on something darker (highlights, patterns, eye whites) goes on a layer
+  above it. Don't cut it out of the darker colour.
+- `game_scripts/layered/stack_fills.py <svg> --order tan,yellow,red,blue,white,black` converts an
+  old cut-out piece once (what shows stays exactly as it was, except bare hairline seams up to
+  0.01in wide inside the figure, which go to the colour beside them; `--try-orders` scores orders). It
+  needs svgpathtools and potracer besides the usual packages. New art doesn't need it.
+
 ## What stays the same
 
-- Every piece that isn't a background is drawn and cut exactly as before (shared generators,
+- Every piece that isn't a background or stacked is drawn and cut exactly as before (shared generators,
   same sheets), and all the rules in the playfield-stencil-svg skill still hold.
 - `scripts/build_playfield.py` still works from the CSV. It now writes to
   `_generated/Tropic Isle playfield (built).svg` (`master_svg` in playfield.json), so it can never

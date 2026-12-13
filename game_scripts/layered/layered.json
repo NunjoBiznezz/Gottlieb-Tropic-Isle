@@ -29,5 +29,12 @@
   "paint_last": [
     "black"
   ],
-  "_paint_last": "colours painted over everything: they never cut the backgrounds under them"
+  "_paint_last": "colours painted over everything: they never cut the backgrounds under them",
+  "stacked": [
+    "CL dark haired girl.svg",
+    "CR red girl.svg"
+  ],
+  "_stacked": "pieces drawn stacked: each colour layer runs on under the layers above it in the same file (document order = what lies on top), and is cut only where it shows (same trap / min_film / min_open rules as the backgrounds). Cut by this script, not make_all_stencils.py (playfield.json not_sources).",
+  "stacked_paint_last": [],
+  "_stacked_paint_last": "colours that never cut the colours under them in a stacked piece. Empty: black cuts too (only where it is wider than 2 x trap_in + min_film_in, e.g. the hair; thin lines are simply painted over the colour under them)"
 }
