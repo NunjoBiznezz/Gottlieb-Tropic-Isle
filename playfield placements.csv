@@ -2,7 +2,7 @@ file,origin_x_in,origin_y_in,rotation_deg,include,recolour,notes
 LC sand background.svg,-0.050,21.450,0,yes,,"LC sand background: top-left -0.050, 20.550in from the board top (from Tropic Isle playfield.svg) - hand-edited (first made by the old backgrounds/build.py)"
 LC lagoon background.svg,-0.050,15.200,0,yes,,"LC lagoon background: top-left -0.050, 26.800in from the board top (from Tropic Isle playfield.svg) - hand-edited (first made by the old backgrounds/build.py)"
 CL blue background.svg,0.000,35.250,0,yes,,"CL blue background: top-left 0.000, 6.750in from the board top (from Tropic Isle playfield.svg) - notes/SVG header"
-CR blue background.svg,12.800,35.250,0,yes,,"CR blue background: top-left 12.800, 6.750in from the board top (from Tropic Isle playfield.svg) - notes/SVG header"
+CR blue background.svg,12.002,35.301,0,yes,,"CR blue background: top-left 12.002, 6.699in from the board top (from Tropic Isle playfield.svg) - notes/SVG header"
 CC grass background.svg,-0.030,24.050,0,yes,,"CC grass background: top-left -0.030, 17.950in from the board top (from Tropic Isle playfield.svg) - hand-edited (first made by the old backgrounds/build.py)"
 UC yellow arch.svg,1.011,39.748,0,yes,,"UC yellow arch: top-left 1.011, 2.252in from the board top (from Tropic Isle playfield.svg) - from its posts 1-8 = UC inlanes posts 1-8"
 UC inlanes.svg,2.730,37.870,0,yes,,"UC inlanes: top-left 2.730, 4.130in from the board top (from Tropic Isle playfield.svg) - registered on the 8 posts in playfield-rectified.png (2026-12-02)"
@@ -32,4 +32,3 @@ LR sling.svg,12.410,14.750,0,yes,,"LR sling: top-left 12.410, 27.250in from the 
 LC Gottlieb logo.svg,5.760,10.900,0,yes,,"LC Gottlieb logo: top-left 5.760, 31.100in from the board top (from Tropic Isle playfield.svg) - notes/SVG header"
 LC 20 points except 200 when lit.svg,6.450,7.980,0,yes,,"LC 20 points except 200 when lit: top-left 6.450, 34.020in from the board top (from Tropic Isle playfield.svg) - notes/SVG header"
 LC dome edge.svg,5.400,11.100,0,yes,,"LC dome edge: top-left 5.400, 30.900in from the board top (from Tropic Isle playfield.svg) - the dome outline (was in LC sand background), its own piece so it draws above the bands"
-CC diamonds.svg,4.740,28.370,0,yes,,"CC diamonds: top-left 4.740, 13.630in from the board top (from Tropic Isle playfield.svg) - hand-edited (first made by the old backgrounds/build.py)"

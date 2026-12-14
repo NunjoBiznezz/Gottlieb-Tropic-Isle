@@ -15,7 +15,7 @@
     <image id="cl-blue-background" inkscape:label="CL blue background" xlink:href="stencils/CL%20blue%20background.svg" x="0.00" y="2025.00" width="2100.00" height="4440.00" preserveAspectRatio="none">
       <desc>notes/SVG header</desc>
     </image>
-    <image id="cr-blue-background" inkscape:label="CR blue background" xlink:href="stencils/CR%20blue%20background.svg" x="3840.00" y="2025.00" width="1650.00" height="4170.00" preserveAspectRatio="none">
+    <image id="cr-blue-background" inkscape:label="CR blue background" xlink:href="stencils/CR%20blue%20background.svg" x="3600.64" y="2009.79" width="1884.00" height="4224.00" preserveAspectRatio="none">
       <desc>notes/SVG header</desc>
     </image>
     <image id="cc-grass-background" inkscape:label="CC grass background" xlink:href="stencils/CC%20grass%20background.svg" x="-9.00" y="5385.00" width="5469.00" height="2082.00" preserveAspectRatio="none">
@@ -104,9 +104,6 @@
     </image>
     <image id="lc-dome-edge" inkscape:label="LC dome edge" xlink:href="stencils/LC%20dome%20edge.svg" x="1620.00" y="9270.00" width="2250.00" height="1935.00" preserveAspectRatio="none">
       <desc>the dome outline (was in LC sand background), its own piece so it draws above the bands</desc>
-    </image>
-    <image id="cc-diamonds" inkscape:label="CC diamonds" xlink:href="stencils/CC%20diamonds.svg" x="1422.00" y="4089.00" width="2625.00" height="423.00" preserveAspectRatio="none">
-      <desc>hand-edited (first made by the old backgrounds/build.py)</desc>
     </image>
   </g>
 </svg>
