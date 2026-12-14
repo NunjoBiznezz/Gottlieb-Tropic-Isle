@@ -1,109 +1,444 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" width="20.25in" height="42.0in" viewBox="0 0 6075 12600">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="20.25in"
+   height="42.0in"
+   viewBox="0 0 6075 12600"
+   version="1.1"
+   id="svg32"
+   sodipodi:docname="Tropic Isle playfield.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs32" />
   <!-- Tropic Isle - the master board. Every piece is a linked image of its file in stencils/: move pieces here, edit their art in their own files. Stacking = order in the Objects panel (lowest = painted under). See game_scripts/layered/README.md. 300 units = 1 in, 0,0 = top-left of the wood. -->
-  <sodipodi:namedview inkscape:document-units="in" units="in" />
-  <g inkscape:groupmode="layer" id="board-photo" inkscape:label="board photo (reference)" sodipodi:insensitive="true">
-    <image id="board-photo-image" inkscape:label="board photo" xlink:href="playfield-rectified.png" x="0" y="0" width="6075" height="12600" preserveAspectRatio="none" opacity="0.6" />
+  <sodipodi:namedview
+     inkscape:document-units="in"
+     units="in"
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.45254834"
+     inkscape:cx="1254.0097"
+     inkscape:cy="1266.1631"
+     inkscape:window-width="1297"
+     inkscape:window-height="893"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="pieces" />
+  <g
+     inkscape:groupmode="layer"
+     id="board-photo"
+     inkscape:label="board photo (reference)"
+     sodipodi:insensitive="true"
+     style="display:none">
+    <image
+       id="board-photo-image"
+       inkscape:label="board photo"
+       xlink:href="playfield-rectified.png"
+       x="0"
+       y="0"
+       width="6075"
+       height="12600"
+       preserveAspectRatio="none"
+       opacity="0.6" />
   </g>
-  <g inkscape:groupmode="layer" id="pieces" inkscape:label="pieces">
-    <image id="lc-sand-background" inkscape:label="LC sand background" xlink:href="stencils/LC%20sand%20background.svg" x="-15.00" y="6165.00" width="5484.00" height="3420.00" preserveAspectRatio="none">
-      <desc>hand-edited (first made by the old backgrounds/build.py)</desc>
+  <g
+     inkscape:groupmode="layer"
+     id="pieces"
+     inkscape:label="pieces">
+    <image
+       id="lc-sand-background"
+       inkscape:label="LC sand background"
+       xlink:href="stencils/LC%20sand%20background.svg"
+       x="-15.00"
+       y="6165.00"
+       width="5484.00"
+       height="3420.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc1">hand-edited (first made by the old backgrounds/build.py)</desc>
     </image>
-    <image id="lc-lagoon-background" inkscape:label="LC lagoon background" xlink:href="stencils/LC%20lagoon%20background.svg" x="-15.00" y="8040.00" width="5496.00" height="1551.00" preserveAspectRatio="none">
-      <desc>hand-edited (first made by the old backgrounds/build.py)</desc>
+    <image
+       id="lc-lagoon-background"
+       inkscape:label="LC lagoon background"
+       xlink:href="stencils/LC%20lagoon%20background.svg"
+       x="-15.00"
+       y="8040.00"
+       width="5496.00"
+       height="1551.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc2">hand-edited (first made by the old backgrounds/build.py)</desc>
     </image>
-    <image id="cl-blue-background" inkscape:label="CL blue background" xlink:href="stencils/CL%20blue%20background.svg" x="0.00" y="2025.00" width="2100.00" height="4440.00" preserveAspectRatio="none">
-      <desc>notes/SVG header</desc>
+    <image
+       id="cl-blue-background"
+       inkscape:label="CL blue background"
+       xlink:href="stencils/CL%20blue%20background.svg"
+       x="0.00"
+       y="2025.00"
+       width="2100.00"
+       height="4440.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc3">notes/SVG header</desc>
     </image>
-    <image id="cr-blue-background" inkscape:label="CR blue background" xlink:href="stencils/CR%20blue%20background.svg" x="3600.64" y="2009.79" width="1884.00" height="4224.00" preserveAspectRatio="none">
-      <desc>notes/SVG header</desc>
+    <image
+       id="cr-blue-background"
+       inkscape:label="CR blue background"
+       xlink:href="stencils/CR%20blue%20background.svg"
+       x="3600.64"
+       y="2009.79"
+       width="1884.00"
+       height="4224.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc4">notes/SVG header</desc>
     </image>
-    <image id="cc-grass-background" inkscape:label="CC grass background" xlink:href="stencils/CC%20grass%20background.svg" x="-9.00" y="5385.00" width="5469.00" height="2082.00" preserveAspectRatio="none">
-      <desc>hand-edited (first made by the old backgrounds/build.py)</desc>
+    <image
+       id="cc-grass-background"
+       inkscape:label="CC grass background"
+       xlink:href="stencils/CC%20grass%20background.svg"
+       x="-9.00"
+       y="5385.00"
+       width="5469.00"
+       height="2082.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc5">hand-edited (first made by the old backgrounds/build.py)</desc>
     </image>
-    <image id="uc-yellow-arch" inkscape:label="UC yellow arch" xlink:href="stencils/UC%20yellow%20arch.svg" x="303.30" y="675.60" width="4904.70" height="2905.80" preserveAspectRatio="none">
-      <desc>from its posts 1-8 = UC inlanes posts 1-8</desc>
+    <image
+       id="uc-yellow-arch"
+       inkscape:label="UC yellow arch"
+       xlink:href="stencils/UC%20yellow%20arch.svg"
+       x="303.30"
+       y="675.60"
+       width="4904.70"
+       height="2935.80"
+       preserveAspectRatio="none">
+      <desc
+         id="desc6">from its posts 1-8 = UC inlanes posts 1-8</desc>
     </image>
-    <image id="uc-inlanes" inkscape:label="UC inlanes" xlink:href="stencils/UC%20inlanes.svg" x="819.00" y="1239.00" width="3839.70" height="2485.20" preserveAspectRatio="none">
-      <desc>registered on the 8 posts in playfield-rectified.png (2026-12-02)</desc>
+    <image
+       id="uc-inlanes"
+       inkscape:label="UC inlanes"
+       xlink:href="stencils/UC%20inlanes.svg"
+       x="819.00"
+       y="1239.00"
+       width="3839.70"
+       height="2485.20"
+       preserveAspectRatio="none">
+      <desc
+         id="desc7">registered on the 8 posts in playfield-rectified.png (2026-12-02)</desc>
     </image>
-    <image id="pop-bumper-yellow-1" inkscape:label="pop bumper yellow 1" xlink:href="stencils/pop%20bumper%20yellow.svg" x="1683.00" y="3380.10" width="840.00" height="840.00" preserveAspectRatio="none">
-      <desc>UL pop centre 7.01 12.667 measured on playfield-rectified.png (yellow)</desc>
+    <image
+       id="pop-bumper-yellow-1"
+       inkscape:label="pop bumper yellow 1"
+       xlink:href="stencils/pop%20bumper%20yellow.svg"
+       x="1683.00"
+       y="3380.10"
+       width="840.00"
+       height="840.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc8">UL pop centre 7.01 12.667 measured on playfield-rectified.png (yellow)</desc>
     </image>
-    <image id="pop-bumper-2" inkscape:label="pop bumper 2" xlink:href="stencils/pop%20bumper.svg" x="2950.50" y="3379.50" width="840.00" height="840.00" preserveAspectRatio="none">
-      <desc>UR pop centre 11.235 12.665 measured on playfield-rectified.png (white)</desc>
+    <image
+       id="pop-bumper-2"
+       inkscape:label="pop bumper 2"
+       xlink:href="stencils/pop%20bumper.svg"
+       x="2950.50"
+       y="3379.50"
+       width="840.00"
+       height="840.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc9">UR pop centre 11.235 12.665 measured on playfield-rectified.png (white)</desc>
     </image>
-    <image id="pop-bumper-3" inkscape:label="pop bumper 3" xlink:href="stencils/pop%20bumper.svg" x="844.50" y="4464.00" width="840.00" height="840.00" preserveAspectRatio="none">
-      <desc>CL pop centre 4.215 16.28 measured on playfield-rectified.png (white)</desc>
+    <image
+       id="pop-bumper-3"
+       inkscape:label="pop bumper 3"
+       xlink:href="stencils/pop%20bumper.svg"
+       x="844.50"
+       y="4464.00"
+       width="840.00"
+       height="840.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc10">CL pop centre 4.215 16.28 measured on playfield-rectified.png (white)</desc>
     </image>
-    <image id="pop-bumper-yellow-4" inkscape:label="pop bumper yellow 4" xlink:href="stencils/pop%20bumper%20yellow.svg" x="3781.50" y="4449.00" width="840.00" height="840.00" preserveAspectRatio="none">
-      <desc>CR pop centre 14.005 16.23 measured on playfield-rectified.png (yellow)</desc>
+    <image
+       id="pop-bumper-yellow-4"
+       inkscape:label="pop bumper yellow 4"
+       xlink:href="stencils/pop%20bumper%20yellow.svg"
+       x="3781.50"
+       y="4449.00"
+       width="840.00"
+       height="840.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc11">CR pop centre 14.005 16.23 measured on playfield-rectified.png (yellow)</desc>
     </image>
-    <image id="cc-disc-edge" inkscape:label="CC disc edge" xlink:href="stencils/CC%20disc%20edge.svg" x="600.00" y="3120.00" width="4290.00" height="2430.00" preserveAspectRatio="none">
-      <desc>black keyline round the pop discs, centre line R 2.105in round each pop centre (measured on playfield-rectified.png)</desc>
+    <image
+       id="ul-a-10-points"
+       inkscape:label="UL A 10 points"
+       xlink:href="stencils/UL%20A%2010%20points.svg"
+       x="219.00"
+       y="2220.00"
+       width="1299.90"
+       height="1620.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc12">notes (about)</desc>
     </image>
-    <image id="ul-a-10-points" inkscape:label="UL A 10 points" xlink:href="stencils/UL%20A%2010%20points.svg" x="219.00" y="2220.00" width="1299.90" height="1620.00" preserveAspectRatio="none">
-      <desc>notes (about)</desc>
+    <image
+       id="ur-b-10-points"
+       inkscape:label="UR B 10 points"
+       xlink:href="stencils/UR%20B%2010%20points.svg"
+       x="3933.00"
+       y="2217.00"
+       width="1299.90"
+       height="1659.90"
+       preserveAspectRatio="none">
+      <desc
+         id="desc13">notes (about)</desc>
     </image>
-    <image id="ur-b-10-points" inkscape:label="UR B 10 points" xlink:href="stencils/UR%20B%2010%20points.svg" x="3933.00" y="2217.00" width="1299.90" height="1659.90" preserveAspectRatio="none">
-      <desc>notes (about)</desc>
+    <image
+       id="cc-monkeys"
+       inkscape:label="CC monkeys"
+       xlink:href="stencils/CC%20monkeys.svg"
+       x="1704.00"
+       y="3750.00"
+       width="2067.00"
+       height="1436.10"
+       preserveAspectRatio="none">
+      <desc
+         id="desc14">notes (about)</desc>
     </image>
-    <image id="cc-monkeys" inkscape:label="CC monkeys" xlink:href="stencils/CC%20monkeys.svg" x="1704.00" y="3750.00" width="2067.00" height="1436.10" preserveAspectRatio="none">
-      <desc>notes (about)</desc>
+    <image
+       id="cc-50-points"
+       inkscape:label="CC 50 points"
+       xlink:href="stencils/CC%2050%20points.svg"
+       x="1749.00"
+       y="4503.00"
+       width="1980.00"
+       height="1980.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc15">notes: circle centre 9.13 18.31 (about)</desc>
     </image>
-    <image id="cc-50-points" inkscape:label="CC 50 points" xlink:href="stencils/CC%2050%20points.svg" x="1749.00" y="4503.00" width="1980.00" height="1980.00" preserveAspectRatio="none">
-      <desc>notes: circle centre 9.13 18.31 (about)</desc>
+    <image
+       id="cl-c-10-points"
+       inkscape:label="CL C 10 points"
+       xlink:href="stencils/CL%20C%2010%20points.svg"
+       x="114.00"
+       y="5781.00"
+       width="1299.90"
+       height="1640.10"
+       preserveAspectRatio="none">
+      <desc
+         id="desc16">notes (about)</desc>
     </image>
-    <image id="cl-c-10-points" inkscape:label="CL C 10 points" xlink:href="stencils/CL%20C%2010%20points.svg" x="114.00" y="5781.00" width="1299.90" height="1640.10" preserveAspectRatio="none">
-      <desc>notes (about)</desc>
+    <image
+       id="cr-d-10-points"
+       inkscape:label="CR D 10 points"
+       xlink:href="stencils/CR%20D%2010%20points.svg"
+       x="4071.00"
+       y="5760.00"
+       width="1299.90"
+       height="1640.10"
+       preserveAspectRatio="none">
+      <desc
+         id="desc17">notes (about)</desc>
     </image>
-    <image id="cr-d-10-points" inkscape:label="CR D 10 points" xlink:href="stencils/CR%20D%2010%20points.svg" x="4071.00" y="5760.00" width="1299.90" height="1640.10" preserveAspectRatio="none">
-      <desc>notes (about)</desc>
+    <image
+       id="cl-dark-haired-girl"
+       inkscape:label="CL dark haired girl"
+       xlink:href="stencils/CL%20dark%20haired%20girl.svg"
+       x="987.00"
+       y="5442.00"
+       width="1748.10"
+       height="1599.90"
+       preserveAspectRatio="none">
+      <desc
+         id="desc18">notes (about)</desc>
     </image>
-    <image id="cl-dark-haired-girl" inkscape:label="CL dark haired girl" xlink:href="stencils/CL%20dark%20haired%20girl.svg" x="987.00" y="5442.00" width="1748.10" height="1599.90" preserveAspectRatio="none">
-      <desc>notes (about)</desc>
+    <image
+       id="cr-red-girl"
+       inkscape:label="CR red girl"
+       xlink:href="stencils/CR%20red%20girl.svg"
+       x="2154.00"
+       y="5424.00"
+       width="2279.10"
+       height="3225.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc19">notes (about)</desc>
     </image>
-    <image id="cr-red-girl" inkscape:label="CR red girl" xlink:href="stencils/CR%20red%20girl.svg" x="2154.00" y="5424.00" width="2279.10" height="3225.00" preserveAspectRatio="none">
-      <desc>notes (about)</desc>
+    <image
+       id="cl-on-purple"
+       inkscape:label="CL On purple"
+       xlink:href="stencils/CL%20On%20purple.svg"
+       x="1218.00"
+       y="7185.00"
+       width="1005.90"
+       height="807.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc20">notes (about)</desc>
     </image>
-    <image id="cl-on-purple" inkscape:label="CL On purple" xlink:href="stencils/CL%20On%20purple.svg" x="1218.00" y="7185.00" width="1005.90" height="807.00" preserveAspectRatio="none">
-      <desc>notes (about)</desc>
+    <image
+       id="cr-on-green"
+       inkscape:label="CR On green"
+       xlink:href="stencils/CR%20On%20green.svg"
+       x="3261.00"
+       y="7182.00"
+       width="1010.10"
+       height="807.90"
+       preserveAspectRatio="none">
+      <desc
+         id="desc21">notes (about)</desc>
     </image>
-    <image id="cr-on-green" inkscape:label="CR On green" xlink:href="stencils/CR%20On%20green.svg" x="3261.00" y="7182.00" width="1010.10" height="807.90" preserveAspectRatio="none">
-      <desc>notes (about)</desc>
+    <image
+       id="ll-special-when-lit"
+       inkscape:label="LL special when lit"
+       xlink:href="stencils/LL%20special%20when%20lit.svg"
+       x="93.00"
+       y="7362.00"
+       width="1052.10"
+       height="1550.10"
+       preserveAspectRatio="none">
+      <desc
+         id="desc22">notes/SVG header</desc>
     </image>
-    <image id="ll-special-when-lit" inkscape:label="LL special when lit" xlink:href="stencils/LL%20special%20when%20lit.svg" x="93.00" y="7362.00" width="1052.10" height="1550.10" preserveAspectRatio="none">
-      <desc>notes/SVG header</desc>
+    <image
+       id="lr-special-when-lit"
+       inkscape:label="LR special when lit"
+       xlink:href="stencils/LR%20special%20when%20lit.svg"
+       x="4350.00"
+       y="7362.00"
+       width="1017.90"
+       height="1550.10"
+       preserveAspectRatio="none">
+      <desc
+         id="desc23">notes/SVG header</desc>
     </image>
-    <image id="lr-special-when-lit" inkscape:label="LR special when lit" xlink:href="stencils/LR%20special%20when%20lit.svg" x="4350.00" y="7362.00" width="1017.90" height="1550.10" preserveAspectRatio="none">
-      <desc>notes/SVG header</desc>
+    <image
+       id="lc-monkeys"
+       inkscape:label="LC monkeys"
+       xlink:href="stencils/LC%20monkeys.svg"
+       x="1338.00"
+       y="7947.00"
+       width="2862.00"
+       height="1413.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc24">notes/SVG header</desc>
     </image>
-    <image id="lc-monkeys" inkscape:label="LC monkeys" xlink:href="stencils/LC%20monkeys.svg" x="1338.00" y="7947.00" width="2862.00" height="1413.00" preserveAspectRatio="none">
-      <desc>notes/SVG header</desc>
+    <image
+       id="lc-10-points-when-lit"
+       inkscape:label="LC 10 points when lit"
+       xlink:href="stencils/LC%2010%20points%20when%20lit.svg"
+       x="1259.10"
+       y="8708.10"
+       width="2949.00"
+       height="1265.10"
+       preserveAspectRatio="none">
+      <desc
+         id="desc25">same captions as LC monkeys - hidden so they don't double up</desc>
     </image>
-    <image id="lc-10-points-when-lit" inkscape:label="LC 10 points when lit" xlink:href="stencils/LC%2010%20points%20when%20lit.svg" x="1259.10" y="8708.10" width="2949.00" height="1265.10" preserveAspectRatio="none">
-      <desc>same captions as LC monkeys - hidden so they don't double up</desc>
+    <image
+       id="ll-50-points"
+       inkscape:label="LL 50 points"
+       xlink:href="stencils/LL%2050%20points.svg"
+       x="-30.00"
+       y="9290.10"
+       width="2006.10"
+       height="1725.90"
+       preserveAspectRatio="none">
+      <desc
+         id="desc26">notes/SVG header</desc>
     </image>
-    <image id="ll-50-points" inkscape:label="LL 50 points" xlink:href="stencils/LL%2050%20points.svg" x="-30.00" y="9290.10" width="2006.10" height="1725.90" preserveAspectRatio="none">
-      <desc>notes/SVG header</desc>
+    <image
+       id="lr-50-points"
+       inkscape:label="LR 50 points"
+       xlink:href="stencils/LR%2050%20points.svg"
+       x="3090.00"
+       y="9272.10"
+       width="2400.90"
+       height="1940.10"
+       preserveAspectRatio="none">
+      <desc
+         id="desc27">notes/SVG header</desc>
     </image>
-    <image id="lr-50-points" inkscape:label="LR 50 points" xlink:href="stencils/LR%2050%20points.svg" x="3090.00" y="9272.10" width="2400.90" height="1940.10" preserveAspectRatio="none">
-      <desc>notes/SVG header</desc>
+    <image
+       id="ll-sling"
+       inkscape:label="LL sling"
+       xlink:href="stencils/LL%20sling.svg"
+       x="474.00"
+       y="8196.00"
+       width="1272.90"
+       height="1800.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc28">notes (about); above the 50 points band so its keyline covers the join</desc>
     </image>
-    <image id="ll-sling" inkscape:label="LL sling" xlink:href="stencils/LL%20sling.svg" x="474.00" y="8196.00" width="1272.90" height="1800.00" preserveAspectRatio="none">
-      <desc>notes (about); above the 50 points band so its keyline covers the join</desc>
+    <image
+       id="lr-sling"
+       inkscape:label="LR sling"
+       xlink:href="stencils/LR%20sling.svg"
+       x="3723.00"
+       y="8175.00"
+       width="1257.90"
+       height="1794.90"
+       preserveAspectRatio="none">
+      <desc
+         id="desc29">notes (about); above the 50 points band so its keyline covers the join</desc>
     </image>
-    <image id="lr-sling" inkscape:label="LR sling" xlink:href="stencils/LR%20sling.svg" x="3723.00" y="8175.00" width="1257.90" height="1794.90" preserveAspectRatio="none">
-      <desc>notes (about); above the 50 points band so its keyline covers the join</desc>
+    <image
+       id="lc-gottlieb-logo"
+       inkscape:label="LC Gottlieb logo"
+       xlink:href="stencils/LC%20Gottlieb%20logo.svg"
+       x="1728.00"
+       y="9330.00"
+       width="2015.10"
+       height="807.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc30">notes/SVG header</desc>
     </image>
-    <image id="lc-gottlieb-logo" inkscape:label="LC Gottlieb logo" xlink:href="stencils/LC%20Gottlieb%20logo.svg" x="1728.00" y="9330.00" width="2015.10" height="807.00" preserveAspectRatio="none">
-      <desc>notes/SVG header</desc>
+    <image
+       id="lc-20-points-except-200-when-lit"
+       inkscape:label="LC 20 points except 200 when lit"
+       xlink:href="stencils/LC%2020%20points%20except%20200%20when%20lit.svg"
+       x="1935.00"
+       y="10206.00"
+       width="1440.00"
+       height="834.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc31">notes/SVG header</desc>
     </image>
-    <image id="lc-20-points-except-200-when-lit" inkscape:label="LC 20 points except 200 when lit" xlink:href="stencils/LC%2020%20points%20except%20200%20when%20lit.svg" x="1935.00" y="10206.00" width="1440.00" height="834.00" preserveAspectRatio="none">
-      <desc>notes/SVG header</desc>
-    </image>
-    <image id="lc-dome-edge" inkscape:label="LC dome edge" xlink:href="stencils/LC%20dome%20edge.svg" x="1620.00" y="9270.00" width="2250.00" height="1935.00" preserveAspectRatio="none">
-      <desc>the dome outline (was in LC sand background), its own piece so it draws above the bands</desc>
+    <image
+       id="lc-dome-edge"
+       inkscape:label="LC dome edge"
+       xlink:href="stencils/LC%20dome%20edge.svg"
+       x="1620.00"
+       y="9270.00"
+       width="2250.00"
+       height="1935.00"
+       preserveAspectRatio="none">
+      <desc
+         id="desc32">the dome outline (was in LC sand background), its own piece so it draws above the bands</desc>
     </image>
   </g>
 </svg>

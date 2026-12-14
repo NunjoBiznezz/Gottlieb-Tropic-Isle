@@ -26,5 +26,6 @@
     "green",
     "black"
   ],
-  "underlay": "playfield-rectified.png"
+  "underlay": "playfield-rectified.png",
+  "underlay_hidden": true
 }

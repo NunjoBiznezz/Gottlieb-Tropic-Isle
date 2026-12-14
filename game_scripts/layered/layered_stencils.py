@@ -22,6 +22,12 @@ script works out what is visible, so the sources never have to describe where pi
                  cuts exactly and instead grows trap_in in under this one
                - paint_last colours (black) never cut anything: they are painted over it all
                - parts of a cutter narrower than min_film_in are ignored (no film that thin)
+  primed     a background listed under "primed" (piece -> primer colour, e.g. white) is sprayed
+             with the primer over its whole area first: the primer layer is cut as the union of
+             all that piece's colour layers as cut (paint_last colours left out - their lines run
+             onto the neighbours; holes inside and gaps under min_film_in filled unless a piece on top sits there), so its sheet is one opening the shape of the area and the
+             piece that drops out is the area mask. Its own primer shapes (e.g. the clouds) only
+             matter for how the board looks.
   writes     _generated/layered/<piece>.svg   the background with each colour layer replaced by
                                               what is cut for it (subpaths that came through
                                               unchanged are copied node for node, cut edges are
@@ -238,7 +244,25 @@ def build(cfg, lcfg, palette, quiet=False):
             L.append(dict(piece=b, colour=colour, items=items, ox=ox, oy=oy,
                           geom=affinity.translate(layer_geom(items), ox, oy)))
     cut_stack(L, rank, trap, mfilm, lcfg.get('min_open_in', 0) * U, last, under=top_cut, hide=top_all)
+    prime(L, lcfg, last, top_cut, mfilm)
     return L, tops, bgs
+
+def prime(L, lcfg, last, top_cut, mfilm):
+    """primed backgrounds: the primer layer becomes the whole area (the union of the piece's
+    colour layers as cut), and may copy any of the piece's own subpaths (e.g. the blue outline)"""
+    for piece, colour in lcfg.get('primed', {}).items():
+        mine = [a for a in L if a['piece'] == piece]
+        if not mine: continue
+        p = [a for a in mine if a['colour'] == colour]
+        if not p: raise SystemExit(f'{piece}: primed with {colour}, but it has no {colour} layer - add an empty one (bottom)')
+        # holes inside the area are filled (e.g. gaps in the blue that the primer layer has no
+        # shape behind - they come out primer colour), except where a piece on top sits
+        # gaps narrower than min_film_in between its parts (e.g. under the black crossbars between
+        # the stripes) are closed too: no film that thin, and primer under black does no harm
+        area = unary_union([a['cut'] for a in mine if a['colour'] not in last])
+        area = fill_holes(area.buffer(mfilm / 2, join_style=2).buffer(-mfilm / 2, join_style=2)).difference(top_cut)
+        p[0].update(cut=area, dropped=[], left_out=0, primer=True,
+                    src_items=[it for a in mine for it in a['items']])
 
 # ---------------------------------------------------------------- stacked pieces (figures)
 def stacked_files(lcfg):
@@ -264,7 +288,7 @@ def build_report(L, lcfg):
     """print what each background colour covers as drawn and as cut, and the gaps left out"""
     for a in L:
         narrow = a['dropped']; out_n = a['left_out']
-        print(f"  {a['piece'][:-4]:26s} {a['colour']:7s} drawn {a['geom'].area / U / U:7.2f} in2   cut {a['cut'].area / U / U:7.2f} in2"
+        print(f"  {a['piece'][:-4]:26s} {a['colour']:7s}{' (primer)' if a.get('primer') else ''} drawn {a['geom'].area / U / U:7.2f} in2   cut {a['cut'].area / U / U:7.2f} in2"
               + (f"   ({out_n} trap-only bits left out)" if out_n else '')
               + (f"\n      {len(narrow)} gap(s) under {lcfg['min_open_in']}in wide left out (hairline gaps in or between pieces; check any outside a figure on the board):" if narrow else ''))
         for p in sorted(narrow, key=lambda p: -p.length)[:12]:
@@ -282,12 +306,13 @@ def write_piece(src, layers, outdir):
         first = next((e for e, _ in a['items']), None)
         fill = strokes._prop(first, 'fill') if first is not None else ''
         if not fill or fill == 'none': fill = strokes._prop(first, 'stroke') if first is not None else '#000'
-        d, cp, ft, n = geom_d(affinity.translate(a['cut'], -a['ox'], -a['oy']), source_rings(a['items']))
+        d, cp, ft, n = geom_d(affinity.translate(a['cut'], -a['ox'], -a['oy']), source_rings(a.get('src_items', a['items'])))
         for c in list(g): g.remove(c)
+        g.attrib.pop('transform', None)       # the cut is in page coordinates (the layer's transform is already in it)
         if d:
-            ET.SubElement(g, '{%s}path' % SVG, {'id': f"{a['colour']}-cut", LABEL: f"{a['colour']} - as cut (layered)",
+            ET.SubElement(g, '{%s}path' % SVG, {'id': f"{a['colour']}-cut", LABEL: f"{a['colour']} - as cut (layered{', primer: whole area' if a.get('primer') else ''})",
                                                  'fill': fill, 'fill-rule': 'evenodd', 'd': d})
-        report.append(f"{a['colour']} {cp} subpaths copied + {ft} fitted ({n} nodes)")
+        report.append(('primer ' if a.get('primer') else '') + f"{a['colour']} {cp} subpaths copied + {ft} fitted ({n} nodes)")
     out = os.path.join(outdir, os.path.basename(src))
     root.insert(0, ET.Comment(' Made by game_scripts/layered/layered_stencils.py from stencils/%s - the background as cut '
                               '(only where it shows). Do not edit: edit the source and rerun. ' % os.path.basename(src)))

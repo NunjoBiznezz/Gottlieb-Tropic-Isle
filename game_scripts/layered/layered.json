@@ -30,6 +30,11 @@
     "black"
   ],
   "_paint_last": "colours painted over everything: they never cut the backgrounds under them",
+  "primed": {
+    "CL blue background.svg": "white",
+    "CR blue background.svg": "white"
+  },
+  "_primed": "backgrounds sprayed with a primer over their whole area first (piece -> primer colour). The primer sheet is cut as the whole area (all the piece's colour layers as cut, black left out); the piece that drops out is the area mask. The primer layer's own shapes (e.g. clouds) only show how the board looks.",
   "stacked": [
     "CL dark haired girl.svg",
     "CR red girl.svg"
